@@ -1,8 +1,8 @@
 /**
- * Capitalize first character in a string.
+ * Capitalizes the first character of a string.
+ *
  * @param input source string
+ * @returns the capitalized string
  */
-const capitalize = (input: string) =>
+export const capitalize = (input: string): string =>
   input?.charAt(0).toUpperCase() + input?.slice(1);
-
-export default capitalize;

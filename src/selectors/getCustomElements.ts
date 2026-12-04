@@ -1,5 +1,5 @@
-import isCustomElement from "../is/isCustomElement.ts";
-import getElementsByTagName from "./getElementsByTagName.ts";
+import { isCustomElement } from "../is/isCustomElement.ts";
+import { getElementsByTagName } from "./getElementsByTagName.ts";
 
 /**
  * Returns an `Array` of `Node` elements that are registered as
@@ -10,10 +10,8 @@ import getElementsByTagName from "./getElementsByTagName.ts";
  * @param parent parent to look into
  * @returns the query result
  */
-const getCustomElements = (parent?: ParentNode) => {
+export const getCustomElements = (parent?: ParentNode): Element[] => {
   const collection = getElementsByTagName("*", parent);
 
   return [...collection].filter(isCustomElement);
 };
-
-export default getCustomElements;

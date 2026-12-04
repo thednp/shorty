@@ -1,18 +1,16 @@
 /**
- * Add eventListener to an `EventTarget` object.
+ * Adds an event listener to an `EventTarget` object.
+ *
+ * @param element the target object
+ * @param eventName the event name
+ * @param listener the event listener
+ * @param options the event listener options
  */
-const on = <T extends EventTarget, L = EventListener>(
+export const on = <T extends EventTarget, L = EventListener>(
   element: T,
   eventName: string,
   listener: L,
   options?: AddEventListenerOptions,
-) => {
-  const ops = options || false;
-  element.addEventListener(
-    eventName,
-    listener as EventListenerOrEventListenerObject,
-    ops,
-  );
+): void => {
+  element.addEventListener(eventName, listener as EventListenerOrEventListenerObject, options);
 };
-
-export default on;

@@ -1,5 +1,5 @@
-import getDocument from "../get/getDocument.ts";
-import isNode from "../is/isNode.ts";
+import { getDocument } from "../get/getDocument.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
  * Shortcut for `Element.getElementsByClassName` method. Some `Node` elements
@@ -7,16 +7,12 @@ import isNode from "../is/isNode.ts";
  *
  * @param selector the class name
  * @param parent optional Element to look into
- * @return the 'HTMLCollection'
+ * @returns the 'HTMLCollection'
  */
-const getElementsByClassName = <T extends Element>(
+export const getElementsByClassName = <T extends Element>(
   selector: string,
   parent?: ParentNode,
 ) => {
-  const lookUp = parent && isNode(parent) ? parent : getDocument();
-  return (lookUp as Element | Document).getElementsByClassName(
-    selector,
-  ) as HTMLCollectionOf<T>;
+  const lookUp = isNode(parent) ? parent : getDocument();
+  return (lookUp as Element | Document).getElementsByClassName(selector) as HTMLCollectionOf<T>;
 };
-
-export default getElementsByClassName;

@@ -6,7 +6,6 @@
 [![NPM Downloads](https://img.shields.io/npm/dm/@thednp/shorty.svg)](http://npm-stat.com/charts.html?package=@thednp/shorty)
 [![jsDelivr hits (npm)](https://img.shields.io/jsdelivr/npm/hw/@thednp/shorty)](https://www.jsdelivr.com/package/npm/@thednp/shorty)
 
-
 A small TypeScript library with various tools for increasing your productivity while helping you to create lighter libraries or web components. If there is anything that is consistently repeating itself, **shorty** can help you save up to 50% of the code required, with little to no performance cost.
 
 **shorty** is featured in [ColorPicker](https://github.com/thednp/color-picker), [KUTE.js](https://github.com/thednp/kute.js), [BSN](https://github.com/thednp/bootstrap.native), [Navbar.js](https://github.com/thednp/navbar.js) and other libraries.
@@ -16,22 +15,31 @@ A small TypeScript library with various tools for increasing your productivity w
 - While the library comes with a working build in the `dist` folder, that is mainly for build consistency testing. You can make use of "tree shaking" to import one or anything your code needs.
 - On that note, all shorties are organized in folders inside the `src` root folder, the structure is key to understanding the purpose of each type of shortie, whether we have `boolean` for various basic browser detection or browser feature support, `attr` for all things _Element_ attributes or `strings` for most common and most used _Element.prototype_ methods.
 
+# Documentation
+
+- [Install guide](https://github.com/thednp/shorty/blob/master/wiki/INSTALL.md) - package managers, CDN usage, and local development
+- [API reference](https://github.com/thednp/shorty/blob/master/wiki/API.md) - detailed documentation for the public utility functions
+- [Wiki home](https://github.com/thednp/shorty/blob/master/wiki/README.md) - documentation index
+- [Agent guide](https://github.com/thednp/shorty/blob/master/AGENTS.md) - development workflow and conventions
+
+The API reference covers the utility functions; the sections below also list the string and event-name constants.
+
 # Install
-
-```bash
-pnpm install -D @thednp/shorty
-```
-
-```bash
-yarn add -D @thednp/shorty
-```
 
 ```bash
 npm install -D @thednp/shorty
 ```
 
 ```bash
-deno add -D npm:@thednp/shorty@latest
+pnpm install -D @thednp/shorty
+```
+
+```bash
+vp add -D @thednp/shorty
+```
+
+```bash
+bun add -D @thednp/shorty
 ```
 
 # TypeScript / ES6+ Base usage
@@ -40,7 +48,7 @@ deno add -D npm:@thednp/shorty@latest
 // import the tool you need
 import { supportTransform } from "@thednp/shorty";
 
-// use the tool in your ES6/ES7 sources
+// use the tool in your ES6/ES7/TS sources
 if (supportTransform()) {
   // have modern browsers do something about that
 }
@@ -82,6 +90,7 @@ const currentAttrValue = getAttribute(myTarget, "attribute-name");
 - **_isFirefox_** - checks and returns a `boolean` value for the client browser is either **Firefox** or not;
 - **_isMobile_** - checks and returns a `boolean` value for the client browser is either a Mobile device or not;
 - **_isWebKit_** - checks and returns a `boolean` value for the client browser is a WebKit browser or not;
+- **_prefersReducedMotion_** - checks and returns a `boolean` value for the user's reduced motion preference;
 - **_support3DTransform_** - checks and returns a `boolean` value for the client browser capability for webKit `perspective`;
 - **_supportTouch_** - checks and returns a `boolean` value for the client browser capability for `touch` events;
 - **_supportPassive_** - checks and returns a `boolean` value for the client browser capability for `passive` event option;
@@ -104,10 +113,11 @@ if (support3DTransform()) {
 - **_addClass_** - add a class to a target _Element_;
 - **_removeClass_** - remove a class from a target _Element_;
 - **_hasClass_** - checks the existence of a class for a target _Element_;
+- **_toggleClass_** - toggles a class for a target _Element_, optionally forcing the state;
 
 ```js
 // EXAMPLES
-import { addClass, removeClass, hasClass } from "@thednp/shorty";
+import { addClass, removeClass, hasClass, toggleClass } from "@thednp/shorty";
 
 // add a class
 addClass(targetElement, "className");
@@ -141,7 +151,7 @@ off(targetElement, "mouseup", eventHandler, passiveHandler);
 one(targetElement, "touchstart", eventHandler, passiveHandler);
 ```
 
-For a more advanced method to handle event listeners, I recommend using the [event-listener](github.com/thednp/event-listener).
+For a more advanced method to handle event listeners, I recommend using the [event-listener](https://github.com/thednp/event-listener).
 
 # get
 
@@ -160,7 +170,8 @@ For a more advanced method to handle event listeners, I recommend using the [eve
 - **_getParentNode_** - returns parent of a given _Element_;
 - **_getOffsetParent_** - returns the `offsetParent` that's the best for calculating position for a given target;
 - **_getRectRelativeToOffsetParent_** - returns the bounding client rectangle of a given _Element_ relative to a given `offsetParent`;
-- **_getSVGOffset_** - returns an `{ offsetTop, offsetLeft, offsetWidth, offsetHeight }` object for a _SVGElement_ relative to the closest `HTMLElement`;
+- **_getScrollParent_** - returns the nearest scrollable ancestor of a given _Element_;
+- **_getScrollbarWidth_** - returns the width of the browser scrollbar in pixels;
 - **_getUID_** - a nice utility that creates a unique ID for a given _Element_ and returns it;
 - **_getWindow_** - returns the containing `Window` for a given _Element_ or just any _Window_;
 
@@ -182,6 +193,9 @@ const duration = getElementAnimationDuration(target);
 - **_isElementInScrollRange_** - check if a given `Element` is partially visible in the viewport;
 - **_isElementInViewport_** - check if a given `Element` is fully visible in the viewport;
 - **_isElementsArray_** - check if a given value is an `Array` with `Element` instances;
+- **_isFocusable_** - check if a given `Element` can receive keyboard focus;
+- **_isJSON_** - check if a given string is a valid `JSON` string;
+- **_isMap_** - check if a given value is a `Map` instance;
 - **_isFunction_** - check if a given value is a `Function` instance;
 - **_isHTMLCollection_** - check if a given value is an `HTMLCollection` instance;
 - **_isHTMLElement_** - check if a given value is an `HTMLElement` instance;
@@ -189,13 +203,16 @@ const duration = getElementAnimationDuration(target);
 - **_isMedia_** - check if a given value is an `SVGElement`, `HTMLImageElement`, `HTMLCanvasElement` or `HTMLVideoElement` instance;
 - **_isNode_** - check if a given value is a `Node` instance;
 - **_isNodeList_** - check if a given value is a `NodeList` instance;
-- **_isNumber_** - check if a given value is string;
+- **_isNumber_** - shortcut for `typeof value === "number"`;
+- **_isObject_** - check if a given value is an `Object`;
+- **_isWeakMap_** - check if a given value is a `WeakMap` instance;
 - **_isRTL_** - check if a given node is contained in a `<html dir="rtl">`;
 - **_isScaledElement_** - check if a given _Element_ is affected by scale;
 - **_isShadowRoot_** - check if a given _Node_ is a `ShadowRoot` instance;
 - **_isString_** - check if a given value is string;
 - **_isSVGElement_** - check if a given value is `SVGElement` instance;
 - **_isTableElement_** - check if a given value is `<table>`, `<td>` or `<th>` _Element_;
+- **_isVisible_** - check if a given `Element` is rendered in the document;
 - **_isWindow_** - check if a given value is a `Window` instance;
 
 ```js
@@ -217,35 +234,44 @@ if (isElementsArray(myValue)) {
 
 - **_ArrayFrom_** - a shortie for `Array.from()` method;
 - **_Data_** - a small utility to store web components data that makes use of the native `Map`;
+- **_debounce_** - returns a debounced function that delays invoking a callback until after a given delay;
 - **_capitalize_** - capitalize first character in a string;
+- **_createCustomEvent_** - returns a namespaced `CustomEvent` specific to each component;
+- **_createElement_** - shortcut for `document.createElement()` which creates a new `HTMLElement` for a given `tagName` or based on an object with specific attributes;
+- **_createElementNS_** - shortcut for `document.createElementNS()` which creates a new `Element` for a given `tagName` or based on an object with specific attributes, useful for namespaced elements like SVG;
 - **_camelCase_** - transform a string to camel case;
 - **_dispatchEvent_** - a shortie for `Element.dispatchEvent()` method;
 - **_distinct_** - a shortie you can use to filter duplicate values in an `Array`;
 - **_emulateAnimationEnd_** - utility to execute a callback function when `animationend` event is triggered, or execute the callback right after for legacy browsers;
-- **_emulateAnimationEndLegacy_** - for legacy browsers;
 - **_emulateTransitionEnd_** - utility to execute a callback function when `transitionend` event is triggered, or execute the callback right after for legacy browsers;
-- **_emulateTransitionEndLegacy_** - for legacy browsers;
 - **_Float32ArrayFrom_** - a shortie for `Float32Array.from()` method;
 - **_Float64ArrayFrom_** - a shortie for `Float64Array.from()` method;
 - **_focus_** - a shortie for `Element.focus()` method;
+- **_getInstance_** - an alias for `Data.get()` that returns the component instance stored for a target element;
 - **_toggleFocusTrap_** - a useful utility to trap focus inside popups;
 - **_hasFocusTrap_** - check if an element has focus trap;
+- **_addFocusTrap_** - adds a focus trap to a target element;
+- **_removeFocusTrap_** - removes the focus trap from a target element;
+- **_handleKeyboardNavigation_** - keyboard handler that cycles focus between the first and last focusable elements of a container;
 - **_kebabCase_** - transform a string to kebab case;
 - **_noop_** - is your regular `() => {}` NOOP;
 - **_normalizeOptions_** - a cool utility to normalize and crosscheck JavaScript options and their DATA API counterparts for various web components; supports namespaced options like `data-NAMESPACE-option="value"`; priority: JavaScript options > DATA API options > default options
+- **_normalizeValue_** - normalizes a component option value into a `boolean`, `number`, `string`, function, or `null`;
 - **_ObjectAssign_** - a shortie for `Object.assign()` method;
 - **_ObjectEntries_** - a shortie for `Object.entries()` method;
+- **_ObjectFromEntries_** - a shortie for `Object.fromEntries()` method;
 - **_ObjectHasOwn_** - a shortie for `Object.hasOwn()` method;
 - **_ObjectKeys_** - a shortie for `Object.keys()` method;
 - **_ObjectValues_** - a shortie for `Object.values()` method;
-- **_OriginalEvent_** - a small utility that returns a synthetic `CustomEvent` with the added `relatedTarget` and other properties;
+- **_OriginalEvent_** - an interface for a custom event that carries the original event properties, including `relatedTarget`;
 - **_passiveHandler_** - a constant that preserves a standard listener `options` with `passive: true` event option used;
-- **_passiveHandlerLegacy_** - for legacy browsers;
 - **_reflow_** - a small utility that force repaint of a given _Element_ by "checking" its `offsetHeight` value, also because using just `element.offsetHeight;` won't validate on ESLint;
 - **_setElementStyle_** - a small utility that allows you to set multiple CSS properties at once for a given _Element_ target;
+- **_throttle_** - returns a throttled function that invokes a callback at most once per given delay;
 - **_Timer_** - a small but powerful utility that makes `setTimeout` have a meaning;
 - **_toLowerCase_** - a shortie for `String.toLowerCase()` method;
 - **_toUpperCase_** - a shortie for `String.toUpperCase()` method;
+- **_version_** - the library version, taken from `package.json`;
 
 The **_Data_** and **_Timer_** utilities have their own specifics, you might want to check the [wiki](https://github.com/thednp/shorty/wiki).
 
@@ -272,14 +298,14 @@ const array3 = [...array1, ...array2].filter(distinct);
 - **_getElementById_** - a shortie for `document.getElementById()` method;
 - **_getElementsByClassName_** - a shortie for `Element.getElementsByClassName()` method;
 - **_getElementsByTagName_** - a shortie for `Element.getElementsByTagName()` method;
+- **_getFocusableElements_** - returns an `Array` with the focusable elements inside a container;
 - **_matches_** - a shortie for `Element.matches()` method;
-- **_matchesLegacy_** - for legacy browsers;
 - **_querySelector_** - a simple utility to check if a given value is an _Element_ or a selector string, and if a selector string find the FIRST _Element_ and return it;
 - **_querySelectorAll_** - a simple utility to check if a certain item is an _Element_ or a selector string, and if a selector string finds ALL the _Elements_ and return them;
 
 ```ts
 // EXAMPLES
-import { querySelector, querySelectorAll, documentAll, matches } from "@thednp/shorty";
+import { querySelector, querySelectorAll, getElementsByTagName, matches } from "@thednp/shorty";
 
 // get first element that matches a certain selector
 const element = querySelector(".my-class-name");
@@ -288,7 +314,7 @@ const element = querySelector(".my-class-name");
 const elements = querySelectorAll(".my-class-name");
 
 // now do the same as the above, but differently
-const elements = [...documentAll].filter((x) => matches(x, ".my-class-name"));
+const elements = [...getElementsByTagName("*")].filter((x) => matches(x, ".my-class-name"));
 ```
 
 # strings
@@ -360,8 +386,8 @@ on(target2, mouseenterEvent, (e) => {
   addClass(target2, "my-other-className");
 });
 ```
-You notice a pattern yet?
 
+You notice a pattern yet?
 
 # License
 

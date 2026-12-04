@@ -1,9 +1,9 @@
-/**
- * An accessor that checks for touch events support.
- */
-const supportTouch = () =>
-  "ontouchstart" in window ||
-  /* istanbul ignore next @preserve */
-  "msMaxTouchPoints" in navigator;
+/** Touch support probes for the `window` and `navigator` objects. */
+const touchSupport = ["ontouchstart" in window, "msMaxTouchPoints" in navigator];
 
-export default supportTouch;
+/**
+ * Checks if the current browser supports touch events.
+ *
+ * @returns the query result
+ */
+export const supportTouch = (): boolean => touchSupport.includes(true);

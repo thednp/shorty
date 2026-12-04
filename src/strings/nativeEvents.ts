@@ -1,58 +1,58 @@
-import abort from "./abortEvent.ts";
-import beforeunload from "./beforeunloadEvent.ts";
-import blur from "./blurEvent.ts";
-import change from "./changeEvent.ts";
-import contextmenu from "./contextmenuEvent.ts";
-import DOMContentLoaded from "./DOMContentLoadedEvent.ts";
-import DOMMouseScroll from "./DOMMouseScrollEvent.ts";
-import error from "./errorEvent.ts";
-import focus from "./focusEvent.ts";
-import focusin from "./focusinEvent.ts";
-import focusout from "./focusoutEvent.ts";
-import gesturechange from "./gesturechangeEvent.ts";
-import gestureend from "./gestureendEvent.ts";
-import gesturestart from "./gesturestartEvent.ts";
-import keydown from "./keydownEvent.ts";
-import keypress from "./keypressEvent.ts";
-import keyup from "./keyupEvent.ts";
-import load from "./loadEvent.ts";
-import click from "./mouseclickEvent.ts";
-import dblclick from "./mousedblclickEvent.ts";
-import mousedown from "./mousedownEvent.ts";
-import mouseup from "./mouseupEvent.ts";
-import hover from "./mousehoverEvent.ts";
-import mouseenter from "./mouseenterEvent.ts";
-import mouseleave from "./mouseleaveEvent.ts";
-import mousein from "./mouseinEvent.ts";
-import mouseout from "./mouseoutEvent.ts";
-import mouseover from "./mouseoverEvent.ts";
-import mousemove from "./mousemoveEvent.ts";
-import mousewheel from "./mousewheelEvent.ts";
-import move from "./moveEvent.ts";
-import orientationchange from "./orientationchangeEvent.ts";
-import pointercancel from "./pointercancelEvent.ts";
-import pointerdown from "./pointerdownEvent.ts";
-import pointerleave from "./pointerleaveEvent.ts";
-import pointermove from "./pointermoveEvent.ts";
-import pointerup from "./pointerupEvent.ts";
-import readystatechange from "./readystatechangeEvent.ts";
-import reset from "./resetEvent.ts";
-import resize from "./resizeEvent.ts";
-import select from "./selectEvent.ts";
-import selectend from "./selectendEvent.ts";
-import selectstart from "./selectstartEvent.ts";
-import scroll from "./scrollEvent.ts";
-import submit from "./submitEvent.ts";
-import touchstart from "./touchstartEvent.ts";
-import touchmove from "./touchmoveEvent.ts";
-import touchcancel from "./touchcancelEvent.ts";
-import touchend from "./touchendEvent.ts";
-import unload from "./unloadEvent.ts";
+import { abortEvent as abort } from "./abortEvent.ts";
+import { beforeunloadEvent as beforeunload } from "./beforeunloadEvent.ts";
+import { blurEvent as blur } from "./blurEvent.ts";
+import { changeEvent as change } from "./changeEvent.ts";
+import { contextmenuEvent as contextmenu } from "./contextmenuEvent.ts";
+import { DOMContentLoadedEvent as DOMContentLoaded } from "./DOMContentLoadedEvent.ts";
+import { DOMMouseScrollEvent as DOMMouseScroll } from "./DOMMouseScrollEvent.ts";
+import { errorEvent as error } from "./errorEvent.ts";
+import { focusEvent as focus } from "./focusEvent.ts";
+import { focusinEvent as focusin } from "./focusinEvent.ts";
+import { focusoutEvent as focusout } from "./focusoutEvent.ts";
+import { gesturechangeEvent as gesturechange } from "./gesturechangeEvent.ts";
+import { gestureendEvent as gestureend } from "./gestureendEvent.ts";
+import { gesturestartEvent as gesturestart } from "./gesturestartEvent.ts";
+import { keydownEvent as keydown } from "./keydownEvent.ts";
+import { keypressEvent as keypress } from "./keypressEvent.ts";
+import { keyupEvent as keyup } from "./keyupEvent.ts";
+import { loadEvent as load } from "./loadEvent.ts";
+import { mouseclickEvent as click } from "./mouseclickEvent.ts";
+import { mousedblclickEvent as dblclick } from "./mousedblclickEvent.ts";
+import { mousedownEvent as mousedown } from "./mousedownEvent.ts";
+import { mouseupEvent as mouseup } from "./mouseupEvent.ts";
+import { mousehoverEvent as hover } from "./mousehoverEvent.ts";
+import { mouseenterEvent as mouseenter } from "./mouseenterEvent.ts";
+import { mouseleaveEvent as mouseleave } from "./mouseleaveEvent.ts";
+import { mouseinEvent as mousein } from "./mouseinEvent.ts";
+import { mouseoutEvent as mouseout } from "./mouseoutEvent.ts";
+import { mouseoverEvent as mouseover } from "./mouseoverEvent.ts";
+import { mousemoveEvent as mousemove } from "./mousemoveEvent.ts";
+import { mousewheelEvent as mousewheel } from "./mousewheelEvent.ts";
+import { moveEvent as move } from "./moveEvent.ts";
+import { orientationchangeEvent as orientationchange } from "./orientationchangeEvent.ts";
+import { pointercancelEvent as pointercancel } from "./pointercancelEvent.ts";
+import { pointerdownEvent as pointerdown } from "./pointerdownEvent.ts";
+import { pointerleaveEvent as pointerleave } from "./pointerleaveEvent.ts";
+import { pointermoveEvent as pointermove } from "./pointermoveEvent.ts";
+import { pointerupEvent as pointerup } from "./pointerupEvent.ts";
+import { readystatechangeEvent as readystatechange } from "./readystatechangeEvent.ts";
+import { resetEvent as reset } from "./resetEvent.ts";
+import { resizeEvent as resize } from "./resizeEvent.ts";
+import { selectEvent as select } from "./selectEvent.ts";
+import { selectendEvent as selectend } from "./selectendEvent.ts";
+import { selectstartEvent as selectstart } from "./selectstartEvent.ts";
+import { scrollEvent as scroll } from "./scrollEvent.ts";
+import { submitEvent as submit } from "./submitEvent.ts";
+import { touchstartEvent as touchstart } from "./touchstartEvent.ts";
+import { touchmoveEvent as touchmove } from "./touchmoveEvent.ts";
+import { touchcancelEvent as touchcancel } from "./touchcancelEvent.ts";
+import { touchendEvent as touchend } from "./touchendEvent.ts";
+import { unloadEvent as unload } from "./unloadEvent.ts";
 
 /**
  * A global namespace for all browser native events.
  */
-const nativeEvents = {
+export const nativeEvents = {
   DOMContentLoaded,
   DOMMouseScroll,
   abort,
@@ -104,5 +104,3 @@ const nativeEvents = {
   touchstart,
   unload,
 };
-
-export default nativeEvents;

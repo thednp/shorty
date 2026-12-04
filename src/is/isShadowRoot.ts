@@ -1,12 +1,10 @@
-import isNode from "./isNode.ts";
+import { isNode } from "./isNode.ts";
 
 /**
- * Check if target is a `ShadowRoot`.
+ * Checks if target is a `ShadowRoot`.
  *
  * @param element target
  * @returns the query result
  */
-const isShadowRoot = (element?: unknown): element is ShadowRoot =>
-  (isNode(element) && element.constructor.name === "ShadowRoot") || false;
-
-export default isShadowRoot;
+export const isShadowRoot = (element?: unknown): element is ShadowRoot =>
+  isNode(element) && element.constructor.name === "ShadowRoot";

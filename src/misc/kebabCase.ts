@@ -1,10 +1,12 @@
 /**
- * Transform a string to kebab case.
+ * Transforms a string to kebab case.
+ *
  * @param input source string
+ * @returns the kebab case string
  */
-const kebabCase = (input: string) =>
-  input?.trim().replace(/([a-z])([A-Z])/g, "$1-$2")
+export const kebabCase = (input: string): string =>
+  input
+    ?.trim()
+    .replace(/([a-z])([A-Z])/g, "$1-$2")
     .replace(/\s+/g, "-")
     .toLowerCase();
-
-export default kebabCase;

@@ -1,4 +1,4 @@
-import isHTMLElement from "./isHTMLElement.ts";
+import { isHTMLElement } from "./isHTMLElement.ts";
 import type { CustomElement } from "../interface/customElement.d.ts";
 
 /**
@@ -7,9 +7,5 @@ import type { CustomElement } from "../interface/customElement.d.ts";
  * @param element the target object
  * @returns the query result
  */
-const isCustomElement = <T extends CustomElement>(
-  element?: unknown,
-): element is T =>
-  (isHTMLElement(element) && !!(element as T).shadowRoot) || false;
-
-export default isCustomElement;
+export const isCustomElement = <T extends CustomElement>(element?: unknown): element is T =>
+  isHTMLElement(element) && !!(element as T).shadowRoot;

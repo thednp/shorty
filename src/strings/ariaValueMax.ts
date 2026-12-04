@@ -1,5 +1,4 @@
 /**
  * A global namespace for aria-valuemax.
  */
-const ariaValueMax = "aria-valuemax";
-export default ariaValueMax;
+export const ariaValueMax = "aria-valuemax";

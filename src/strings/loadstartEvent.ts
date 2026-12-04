@@ -1,5 +1,4 @@
 /**
  * A global namespace for `loadstart` event.
  */
-const loadstartEvent = "loadstart";
-export default loadstartEvent;
+export const loadstartEvent = "loadstart";

@@ -1,19 +1,20 @@
-import isString from "../is/isString.ts";
-import getDocument from "../get/getDocument.ts";
-import ObjectAssign from "./ObjectAssign.ts";
+import { isString } from "../is/isString.ts";
+import { getDocument } from "../get/getDocument.ts";
+import { ObjectAssign } from "./ObjectAssign.ts";
 
 /**
- * Shortie for `document.createElement` method
+ * Shortcut for `document.createElement` method
  * which allows you to create a new `HTMLElement` for a given `tagName`
  * or based on an object with specific non-readonly attributes with string values:
  * `id`, `className`, `textContent`, `style`, etc.
+ * If no compatible parameter value is provided, it returns `undefined`.
  *
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
  *
  * @param param `tagName` or object
- * @return a new `HTMLElement`
+ * @returns a new `HTMLElement`
  */
-const createElement = <T extends HTMLElement>(
+export const createElement = <T extends HTMLElement>(
   param?: string | Partial<T>,
 ): T | undefined => {
   if (!param) return undefined;
@@ -32,5 +33,3 @@ const createElement = <T extends HTMLElement>(
 
   return ObjectAssign(newElement, attr) as unknown as T;
 };
-
-export default createElement;

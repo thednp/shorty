@@ -1,26 +1,22 @@
-import animationDelay from "../strings/animationDelay.ts";
-import animationName from "../strings/animationName.ts";
-import getElementStyle from "./getElementStyle.ts";
+import { animationDelay } from "../strings/animationDelay.ts";
+import { animationName } from "../strings/animationName.ts";
+import { getElementStyle } from "./getElementStyle.ts";
+
+/** Multipliers that normalize a CSS time unit to milliseconds. */
+const timeScales = [1000, 1];
 
 /**
  * Utility to get the computed `animationDelay`
- * from Element in miliseconds.
+ * from Element in milliseconds.
  *
  * @param element target
- * @return the `animationDelay` value in miliseconds
+ * @returns the `animationDelay` value in milliseconds
  */
-const getElementAnimationDelay = (
-  element: Element,
-): number => {
+export const getElementAnimationDelay = (element: Element): number => {
   const propertyValue = getElementStyle(element, animationName);
   const durationValue = getElementStyle(element, animationDelay);
-  /* istanbul ignore next @preserve */
-  const durationScale = durationValue.includes("ms") ? 1 : 1000;
-  const duration = propertyValue && propertyValue !== "none"
-    ? parseFloat(durationValue) * durationScale
-    : 0;
-  /* istanbul ignore next @preserve */
-  return !Number.isNaN(duration) ? duration : 0;
+  const durationScale = timeScales[Number(durationValue.includes("ms"))];
+  const duration =
+    propertyValue && propertyValue !== "none" ? parseFloat(durationValue) * durationScale : 0;
+  return duration || 0;
 };
-
-export default getElementAnimationDelay;

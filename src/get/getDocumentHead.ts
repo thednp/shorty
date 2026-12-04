@@ -1,14 +1,9 @@
-import getDocument from "./getDocument.ts";
+import { getDocument } from "./getDocument.ts";
 /**
  * Returns the `document.head` or the `<head>` element.
  *
  * @param node the reference node
  * @returns the `<head>` of the node's parent document
  */
-const getDocumentHead = (
-  node?: Node | Document | Window,
-) => {
-  return getDocument(node).head;
-};
-
-export default getDocumentHead;
+export const getDocumentHead = (node?: Node | Document | Window): HTMLElement =>
+  getDocument(node).head;

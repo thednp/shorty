@@ -1,15 +1,13 @@
-import ariaHidden from "../strings/ariaHidden.ts";
-import focusableSelector from "../strings/focusableSelector.ts";
-import querySelectorAll from "../selectors/querySelectorAll.ts";
-import getAttribute from "../attr/getAttribute.ts";
-import hasAttribute from "../attr/hasAttribute.ts";
-import off from "../event/off.ts";
-import on from "../event/on.ts";
-import getDocument from "../get/getDocument.ts";
-import { KeyboardEvent } from "../interface/event.d.ts";
+import { getFocusableElements } from "../selectors/getFocusableElements.ts";
+import { off } from "../event/off.ts";
+import { on } from "../event/on.ts";
+import { getDocument } from "../get/getDocument.ts";
+import type { KeyboardEvent } from "../interface/event.d.ts";
 
+/** Tracks elements that currently have a focus trap. */
 const focusTrapMap = new Map<Element, boolean>();
 
+/** An element that can receive focus inside a focus trap. */
 export type FocusableElement =
   | HTMLAnchorElement
   | HTMLButtonElement
@@ -19,23 +17,25 @@ export type FocusableElement =
   | HTMLDetailsElement
   | HTMLSelectElement;
 
+/**
+ * Keyboard event handler that keeps focus inside the bound element by
+ * cycling between its first and last focusable elements when `Tab` or
+ * `Shift+Tab` is pressed.
+ *
+ * @param event the keyboard event
+ */
 export function handleKeyboardNavigation<T extends Element & EventTarget>(
   this: T,
   event: KeyboardEvent<T>,
-) {
+): void {
   const { shiftKey, code } = event;
   const doc = getDocument(this);
-  const focusableElements = [
-    ...querySelectorAll<FocusableElement>(focusableSelector, this),
-  ].filter(
-    (el) => !hasAttribute(el, "disabled") && !getAttribute(el, ariaHidden),
-  );
+  const focusableElements = getFocusableElements(this);
 
   if (!focusableElements.length) return;
   const firstFocusable = focusableElements[0];
   const lastFocusable = focusableElements[focusableElements.length - 1];
 
-  /* istanbul ignore else @preserve */
   if (code === "Tab") {
     if (shiftKey && doc.activeElement === firstFocusable) {
       lastFocusable.focus();
@@ -48,37 +48,41 @@ export function handleKeyboardNavigation<T extends Element & EventTarget>(
 }
 
 /**
- * Utility to check if a designated element is affected by focus trap;
- * @param target
+ * Checks if a given element has a focus trap.
+ *
+ * @param target the target element
+ * @returns the query result
  */
-export const hasFocusTrap = (target: Element) =>
-  focusTrapMap.has(target) === true;
+export const hasFocusTrap = (target: Element): boolean => focusTrapMap.has(target);
 
 /**
- * Utility to add focus trap inside a designated target element;
- * @param target
+ * Adds a focus trap to the target element.
+ *
+ * @param target the target element
  */
-export const addFocusTrap = (target: Element) => {
+export const addFocusTrap = (target: Element): void => {
   if (hasFocusTrap(target)) return;
   on(target, "keydown", handleKeyboardNavigation);
   focusTrapMap.set(target, true);
 };
 
 /**
- * Utility to remove focus trap inside a designated target element;
- * @param target
+ * Removes the focus trap from the target element.
+ *
+ * @param target the target element
  */
-export const removeFocusTrap = (target: Element) => {
+export const removeFocusTrap = (target: Element): void => {
   if (!hasFocusTrap(target)) return;
   off(target, "keydown", handleKeyboardNavigation);
   focusTrapMap.delete(target);
 };
 
 /**
- * Utility to toggle focus trap inside a designated target element;
- * @param target
+ * Toggles the focus trap for the target element.
+ *
+ * @param target the target element
  */
-export const toggleFocusTrap = (target: Element) => {
+export const toggleFocusTrap = (target: Element): void => {
   if (hasFocusTrap(target)) removeFocusTrap(target);
   else addFocusTrap(target);
 };

@@ -1,15 +1,13 @@
 import type { NavigatorUA } from "../interface/navigatorUA.d.ts";
 
+/** Matches the `userAgentData` brands of Apple mobile devices. */
+const appleBrands = /(iPhone|iPod|iPad)/;
+
 /**
- * An accessor that checks for Apple browsers.
+ * Checks if the current browser is an Apple browser.
+ *
+ * @returns the query result
  */
-const isApple = () => {
-  const appleBrands = /(iPhone|iPod|iPad)/;
-  return (navigator as NavigatorUA)?.userAgentData?.brands.some((x) =>
-    appleBrands.test(x.brand)
-  ) || /* istanbul ignore next @preserve */
-    appleBrands.test(
-      navigator?.userAgent,
-    ) || false;
-};
-export default isApple;
+export const isApple = (): boolean =>
+  !!(navigator as NavigatorUA)?.userAgentData?.brands.some((x) => appleBrands.test(x.brand)) ||
+  appleBrands.test(navigator?.userAgent);

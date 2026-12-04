@@ -1,6 +1,5 @@
-import ObjectAssign from "./ObjectAssign.ts";
-import ObjectEntries from "./ObjectEntries.ts";
-import isString from "../is/isString.ts";
+import { ObjectAssign } from "./ObjectAssign.ts";
+import { ObjectEntries } from "./ObjectEntries.ts";
 import type { CSS4Declaration } from "../interface/css4Declaration.d.ts";
 
 /**
@@ -9,14 +8,13 @@ import type { CSS4Declaration } from "../interface/css4Declaration.d.ts";
  * @param element target element
  * @param styles attribute value
  */
-const setElementStyle = (
-  element: Element,
-  styles: Partial<CSS4Declaration>,
-): void => {
+export const setElementStyle = (element: Element, styles: Partial<CSS4Declaration>): void => {
   ObjectEntries(styles).forEach(([key, value]) => {
-    if (value && isString(key as string) && (key as string).includes("--")) {
+    const styleKey = key as string;
+
+    if (value && styleKey.includes("--")) {
       // typescript allows getting the style of Element but not set?
-      (element as HTMLElement).style.setProperty(key as string, value);
+      (element as HTMLElement).style.setProperty(styleKey, value);
     } else {
       const propObject: Partial<CSS4Declaration> = {};
       propObject[key] = value;
@@ -24,4 +22,3 @@ const setElementStyle = (
     }
   });
 };
-export default setElementStyle;

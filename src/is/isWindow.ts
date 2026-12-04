@@ -1,13 +1,10 @@
-import isObject from "./isObject.ts";
+import { isObject } from "./isObject.ts";
 
 /**
- * Check if a target object is `Window`.
- * => equivalent to `object instanceof Window`
+ * Checks if a target object is `Window`.
  *
  * @param obj the target object
  * @returns the query result
  */
-const isWindow = (obj?: unknown): obj is Window =>
-  (isObject(obj) && obj.constructor.name === "Window") || false;
-
-export default isWindow;
+export const isWindow = (obj?: unknown): obj is Window =>
+  isObject(obj) && obj.constructor.name === "Window";

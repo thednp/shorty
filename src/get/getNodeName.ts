@@ -1,18 +1,11 @@
-import isNode from "../is/isNode.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
- * Returns the value of `node.nodeName` for the given node.
+ * Returns the lowercase `nodeName` of a given node, or `#document`
+ * when the value is not a `Node`.
+ *
  * @param node target node
  * @returns the node name
  */
-const getNodeName = (node: Node | Window) => {
-  /* istanbul ignore else @preserve */
-  if (isNode(node)) {
-    /* istanbul ignore next @preserve */
-    return (node.nodeName || "").toLowerCase();
-  }
-  /* istanbul ignore next @preserve */
-  return "#document";
-};
-
-export default getNodeName;
+export const getNodeName = (node: Node | Window): string =>
+  isNode(node) ? node.nodeName.toLowerCase() : "#document";

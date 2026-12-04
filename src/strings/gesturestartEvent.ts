@@ -1,5 +1,4 @@
 /**
  * A global namespace for `gesturestart` event.
  */
-const gesturestartEvent = "gesturestart";
-export default gesturestartEvent;
+export const gesturestartEvent = "gesturestart";

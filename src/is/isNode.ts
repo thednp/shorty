@@ -1,12 +1,14 @@
-import isObject from "./isObject.ts";
+import { isObject } from "./isObject.ts";
 
 type NodeObject = object & { nodeType: number };
 
 /**
  * Checks if an object is a `Node`.
  *
- * @param node the target object
  * @see https://dom.spec.whatwg.org/#node
+ *
+ * @param node the target object
+ * @returns the query result
  *
  * ```
  * ELEMENT_NODE = 1;
@@ -20,14 +22,11 @@ type NodeObject = object & { nodeType: number };
  * DOCUMENT_NODE = 9;
  * DOCUMENT_TYPE_NODE = 10;
  * DOCUMENT_FRAGMENT_NODE = 11;
- * @returns the query result
+ * ```
  */
-const isNode = (node?: unknown): node is Node =>
-  (isObject(node) &&
-    typeof (node as NodeObject).nodeType === "number" &&
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].some((x) =>
-      (node as NodeObject).nodeType === x
-    )) ||
-  false;
+export const isNode = (node?: unknown): node is Node => {
+  if (!isObject(node)) return false;
 
-export default isNode;
+  const { nodeType } = node as NodeObject;
+  return typeof nodeType === "number" && nodeType >= 1 && nodeType <= 11;
+};

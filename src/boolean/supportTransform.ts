@@ -1,7 +1,9 @@
-/**
- * An accessor that checks for CSS3 transform support.
- */
-const supportTransform = () =>
-  ["webkitTransform", "transform"].some((p) => p in document.head.style);
+const transformProperties = ["webkitTransform", "transform"];
 
-export default supportTransform;
+/**
+ * Checks if the current browser supports CSS3 transforms.
+ *
+ * @returns the query result
+ */
+export const supportTransform = (): boolean =>
+  transformProperties.some((p) => p in document.head.style);

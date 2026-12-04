@@ -1,4 +1,4 @@
-import isMap from "../is/isMap.ts";
+import { isMap } from "../is/isMap.ts";
 
 let elementUID = 0;
 let elementMapUID = 0;
@@ -15,7 +15,7 @@ const elementIDMap: IDMap = new Map();
  * @param key optional identifier key
  * @returns an existing or new unique ID
  */
-const getUID = (element: Element, key?: string): number => {
+export const getUID = (element: Element, key?: string): number => {
   let result = key ? elementUID : elementMapUID;
 
   if (key) {
@@ -38,5 +38,3 @@ const getUID = (element: Element, key?: string): number => {
   }
   return result;
 };
-
-export default getUID;

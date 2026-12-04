@@ -1,9 +1,9 @@
-import getDocument from "../get/getDocument.ts";
-import ObjectAssign from "./ObjectAssign.ts";
-import isString from "../is/isString.ts";
+import { getDocument } from "../get/getDocument.ts";
+import { ObjectAssign } from "./ObjectAssign.ts";
+import { isString } from "../is/isString.ts";
 
 /**
- * Shortie for `document.createElementNS` method
+ * Shortcut for `document.createElementNS` method
  * which allows you to create a new `Element` for a given `tagName`
  * or based on an object with specific non-readonly attributes with string values:
  * `id`, `className`, `textContent`, `style`, etc.
@@ -14,9 +14,9 @@ import isString from "../is/isString.ts";
  *
  * @param ns `namespaceURI` to associate with the new `Element`
  * @param param `tagName` or object
- * @return a new `Element`
+ * @returns a new `Element`
  */
-const createElementNS = <T extends Element>(
+export const createElementNS = <T extends Element>(
   ns: string,
   param?: string | Partial<T>,
 ): T | undefined => {
@@ -36,5 +36,3 @@ const createElementNS = <T extends Element>(
 
   return ObjectAssign(newElement, attr) as unknown as T;
 };
-
-export default createElementNS;

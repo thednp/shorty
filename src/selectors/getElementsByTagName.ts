@@ -1,5 +1,5 @@
-import getDocument from "../get/getDocument.ts";
-import isNode from "../is/isNode.ts";
+import { getDocument } from "../get/getDocument.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
  * Shortcut for `Element.getElementsByTagName` method. Some `Node` elements
@@ -7,16 +7,9 @@ import isNode from "../is/isNode.ts";
  *
  * @param selector the tag name
  * @param parent optional Element to look into
- * @return the 'HTMLCollection'
+ * @returns the 'HTMLCollection'
  */
-const getElementsByTagName = <T extends Element>(
-  selector: string,
-  parent?: ParentNode,
-) => {
+export const getElementsByTagName = <T extends Element>(selector: string, parent?: ParentNode) => {
   const lookUp = isNode(parent) ? parent : getDocument();
-  return (lookUp as Document).getElementsByTagName(
-    selector,
-  ) as HTMLCollectionOf<T>;
+  return (lookUp as Document).getElementsByTagName(selector) as HTMLCollectionOf<T>;
 };
-
-export default getElementsByTagName;

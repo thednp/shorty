@@ -1,6 +1,6 @@
-import isNode from "../is/isNode.ts";
-import isWindow from "../is/isWindow.ts";
-import isDocument from "../is/isDocument.ts";
+import { isNode } from "../is/isNode.ts";
+import { isWindow } from "../is/isWindow.ts";
+import { isDocument } from "../is/isDocument.ts";
 
 /**
  * Returns the `document` or the `#document` element.
@@ -10,7 +10,7 @@ import isDocument from "../is/isDocument.ts";
  * @param node the reference node
  * @returns the parent document of the given node
  */
-const getDocument = (node?: Node | Document | Window): Document => {
+export const getDocument = (node?: Node | Document | Window): Document => {
   // node instanceof Document
   if (isDocument(node)) return node;
   // node instanceof Node
@@ -20,5 +20,3 @@ const getDocument = (node?: Node | Document | Window): Document => {
   // node is undefined | NULL
   return globalThis.document;
 };
-
-export default getDocument;

@@ -1,5 +1,4 @@
 /**
  * A global namespace for `scrollWidth` property.
  */
-const scrollWidth = "scrollWidth";
-export default scrollWidth;
+export const scrollWidth = "scrollWidth";

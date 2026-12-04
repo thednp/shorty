@@ -71,8 +71,8 @@ const markup = `<div class="p-5"><!-- this is a sample comment node -->
 `;
 
 export const getExampleDOM = () => {
-  const tempDocument = new DOMParser().parseFromString(markup, 'text/html');
-  const container = tempDocument.body.querySelector('div')!;
+  const tempDocument = new DOMParser().parseFromString(markup, "text/html");
+  const container = tempDocument.body.querySelector("div")!;
 
   return container;
 };

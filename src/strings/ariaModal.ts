@@ -1,5 +1,4 @@
 /**
  * A global namespace for aria-modal.
  */
-const ariaModal = "aria-modal";
-export default ariaModal;
+export const ariaModal = "aria-modal";

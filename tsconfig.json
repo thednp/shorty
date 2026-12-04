@@ -1,5 +1,5 @@
 {
-   // https://janessagarrow.com/blog/typescript-and-esbuild/
+  // https://janessagarrow.com/blog/typescript-and-esbuild/
   "compilerOptions": {
     "lib": ["DOM", "ESNext", "DOM.Iterable"],
     "module": "ESNext",
@@ -24,11 +24,9 @@
     "checkJs": true,
     "skipLibCheck": true, // allows dts-bundle-generator to import from package.json
     "paths": {
-      "~/*": [
-        "./src/*"
-      ],
+      "~/*": ["./src/*"]
     }
   },
   "include": ["src/*", "src/**/*"],
-  "exclude": ["node_modules", "experiments", "coverage", "dist"],
+  "exclude": ["node_modules", "experiments", "coverage", "dist"]
 }

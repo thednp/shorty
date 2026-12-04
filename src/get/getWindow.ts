@@ -1,5 +1,5 @@
-import isDocument from "../is/isDocument.ts";
-import isNode from "../is/isNode.ts";
+import { isDocument } from "../is/isDocument.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
  * Returns the `Window` object of a target node.
@@ -9,7 +9,7 @@ import isNode from "../is/isNode.ts";
  * @param node target node
  * @returns the `Window` object
  */
-const getWindow = (node?: Node): Window => {
+export const getWindow = (node?: Node | Window): Window => {
   // node is undefined | NULL
   if (!node) return window;
   // node instanceof Document
@@ -19,5 +19,3 @@ const getWindow = (node?: Node): Window => {
   // node is instanceof Window
   return node;
 };
-
-export default getWindow;

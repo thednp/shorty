@@ -1,5 +1,4 @@
 /**
  * A global namespace for aria-valuenow.
  */
-const ariaValueNow = "aria-valuenow";
-export default ariaValueNow;
+export const ariaValueNow = "aria-valuenow";

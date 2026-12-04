@@ -1,6 +1,6 @@
-import isMap from "../is/isMap.ts";
-import isElement from "../is/isElement.ts";
-import isNumber from "../is/isNumber.ts";
+import { isMap } from "../is/isMap.ts";
+import { isElement } from "../is/isElement.ts";
+import { isNumber } from "../is/isNumber.ts";
 
 type KeyMap = Map<string, number>;
 type TimeMap = Map<Element, number | KeyMap>;
@@ -11,7 +11,7 @@ const TimeCache: TimeMap = new Map() as TimeMap;
  *
  * @see https://github.com/thednp/navbar/
  */
-const Timer = {
+export const Timer = {
   /**
    * Sets a new timeout timer for an element, or element -> key association.
    *
@@ -20,12 +20,7 @@ const Timer = {
    * @param delay the execution delay
    * @param key a unique key
    */
-  set: (
-    element: Element,
-    callback: TimerHandler,
-    delay: number,
-    key?: string,
-  ): void => {
+  set: (element: Element, callback: TimerHandler, delay: number, key?: string): void => {
     if (!isElement(element)) return;
 
     // @legal test  comment
@@ -35,14 +30,14 @@ const Timer = {
     /* test @legal comment */
     /* test @license comment */
 
-    /* istanbul ignore else @preserve */
     if (key && key.length) {
-      /* istanbul ignore else @preserve */
       if (!TimeCache.has(element)) {
         TimeCache.set(element, new Map());
       }
+      // oxlint-disable-next-line typescript/no-implied-eval
       (TimeCache.get(element) as KeyMap).set(key, setTimeout(callback, delay));
     } else {
+      // oxlint-disable-next-line typescript/no-implied-eval
       TimeCache.set(element, setTimeout(callback, delay));
     }
   },
@@ -51,7 +46,7 @@ const Timer = {
    * Returns the timer associated with the target.
    *
    * @param element target element
-   * @param key a unique
+   * @param key a unique key
    * @returns the timer
    */
   get: (element: Element, key?: string): number | null => {
@@ -59,7 +54,6 @@ const Timer = {
     const keyTimers = TimeCache.get(element);
 
     if (key && keyTimers && isMap(keyTimers as KeyMap)) {
-      /* istanbul ignore next @preserve */
       return (keyTimers as KeyMap).get(key) || null;
     } else if (isNumber(keyTimers as number)) {
       return keyTimers as number;
@@ -81,7 +75,6 @@ const Timer = {
     if (key && key.length && isMap(keyTimers as KeyMap)) {
       clearTimeout((keyTimers as KeyMap).get(key));
       (keyTimers as KeyMap).delete(key);
-      /* istanbul ignore else @preserve */
       if ((keyTimers as KeyMap).size === 0) {
         TimeCache.delete(element);
       }
@@ -91,5 +84,3 @@ const Timer = {
     }
   },
 };
-
-export default Timer;

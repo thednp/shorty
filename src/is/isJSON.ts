@@ -1,20 +1,18 @@
-import isString from "./isString.ts";
+import { isString } from "./isString.ts";
 
 /**
- * Checks if a string is a `JSON` string.
+ * Checks if a string is a valid `JSON` string.
  *
  * @param str the target string
  * @returns the query result
  */
-const isJSON = (str?: string): boolean => {
+export const isJSON = (str?: string): boolean => {
   if (!isString(str)) return false;
 
   try {
     JSON.parse(str);
-  } catch (_e) {
+  } catch {
     return false;
   }
   return true;
 };
-
-export default isJSON;

@@ -1,11 +1,9 @@
 /**
- * Remove one or more classes from `Element.classList`.
+ * Removes one or more CSS classes from `Element.classList`.
  *
- * @param element target
- * @param classNAME to remove
+ * @param element target element
+ * @param classNAME class name(s) to remove
  */
-const removeClass = (element: Element, ...classNAME: string[]): void => {
+export const removeClass = (element: Element, ...classNAME: string[]): void => {
   element.classList.remove(...classNAME);
 };
-
-export default removeClass;

@@ -1,7 +1,9 @@
-/**
- * An accessor that checks for CSS3 transition support.
- */
-const supportTransition = () =>
-  ["webkitTransition", "transition"].some((p) => p in document.head.style);
+const transitionProperties = ["webkitTransition", "transition"];
 
-export default supportTransition;
+/**
+ * Checks if the current browser supports CSS3 transitions.
+ *
+ * @returns the query result
+ */
+export const supportTransition = (): boolean =>
+  transitionProperties.some((p) => p in document.head.style);

@@ -1,4 +1,6 @@
-import isNode from "./isNode.ts";
+import { isNode } from "./isNode.ts";
+
+const mediaNames = ["SVG", "Image", "Video", "Canvas"];
 
 /**
  * Checks if an element is an `<svg>` (or any type of SVG element),
@@ -9,18 +11,7 @@ import isNode from "./isNode.ts";
  * @param element the target element
  * @returns the query result
  */
-
-const isMedia = (
+export const isMedia = (
   element?: unknown,
-): element is
-  | SVGElement
-  | HTMLImageElement
-  | HTMLVideoElement
-  | HTMLCanvasElement =>
-  (isNode(element) &&
-    ["SVG", "Image", "Video", "Canvas"].some((s) =>
-      element.constructor.name.includes(s)
-    )) ||
-  false;
-
-export default isMedia;
+): element is SVGElement | HTMLImageElement | HTMLVideoElement | HTMLCanvasElement =>
+  isNode(element) && mediaNames.some((name) => element.constructor.name.includes(name));

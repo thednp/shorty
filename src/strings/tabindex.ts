@@ -1,5 +1,4 @@
 /**
- * A global namespace for `touchcancel` event.
+ * A global namespace for the `tabindex` attribute.
  */
-const tabindex = "tabindex";
-export default tabindex;
+export const tabindex = "tabindex";

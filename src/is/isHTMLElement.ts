@@ -1,4 +1,4 @@
-import isElement from "./isElement.ts";
+import { isElement } from "./isElement.ts";
 
 /**
  * Checks if an element is an `HTMLElement`.
@@ -8,6 +8,5 @@ import isElement from "./isElement.ts";
  * @param element the target object
  * @returns the query result
  */
-const isHTMLElement = (element?: unknown): element is HTMLElement =>
-  (isElement(element) && "offsetWidth" in element) || false;
-export default isHTMLElement;
+export const isHTMLElement = (element?: unknown): element is HTMLElement =>
+  isElement(element) && "offsetWidth" in element;

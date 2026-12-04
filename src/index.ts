@@ -1,556 +1,270 @@
-import { version } from "../package.json";
+export { version } from "./version.ts";
 
 // strings
-import ariaChecked from "./strings/ariaChecked.ts";
-import ariaDescription from "./strings/ariaDescription.ts";
-import ariaDescribedBy from "./strings/ariaDescribedBy.ts";
-import ariaExpanded from "./strings/ariaExpanded.ts";
-import ariaHasPopup from "./strings/ariaHasPopup.ts";
-import ariaHidden from "./strings/ariaHidden.ts";
-import ariaLabel from "./strings/ariaLabel.ts";
-import ariaLabelledBy from "./strings/ariaLabelledBy.ts";
-import ariaModal from "./strings/ariaModal.ts";
-import ariaPressed from "./strings/ariaPressed.ts";
-import ariaSelected from "./strings/ariaSelected.ts";
-import ariaValueMin from "./strings/ariaValueMin.ts";
-import ariaValueMax from "./strings/ariaValueMax.ts";
-import ariaValueNow from "./strings/ariaValueNow.ts";
-import ariaValueText from "./strings/ariaValueText.ts";
-
-import nativeEvents from "./strings/nativeEvents.ts";
-import abortEvent from "./strings/abortEvent.ts";
-import blurEvent from "./strings/blurEvent.ts";
-import moveEvent from "./strings/moveEvent.ts";
-import changeEvent from "./strings/changeEvent.ts";
-import dragEvent from "./strings/dragEvent.ts";
-import dragstartEvent from "./strings/dragstartEvent.ts";
-import dragenterEvent from "./strings/dragenterEvent.ts";
-import dragleaveEvent from "./strings/dragleaveEvent.ts";
-import dragoverEvent from "./strings/dragoverEvent.ts";
-import dragendEvent from "./strings/dragendEvent.ts";
-import errorEvent from "./strings/errorEvent.ts";
-import resetEvent from "./strings/resetEvent.ts";
-import resizeEvent from "./strings/resizeEvent.ts";
-import scrollEvent from "./strings/scrollEvent.ts";
-import submitEvent from "./strings/submitEvent.ts";
-import loadEvent from "./strings/loadEvent.ts";
-import loadstartEvent from "./strings/loadstartEvent.ts";
-import unloadEvent from "./strings/unloadEvent.ts";
-import readystatechangeEvent from "./strings/readystatechangeEvent.ts";
-import beforeunloadEvent from "./strings/beforeunloadEvent.ts";
-import orientationchangeEvent from "./strings/orientationchangeEvent.ts";
-import contextmenuEvent from "./strings/contextmenuEvent.ts";
-import DOMContentLoadedEvent from "./strings/DOMContentLoadedEvent.ts";
-import DOMMouseScrollEvent from "./strings/DOMMouseScrollEvent.ts";
-
-import selectEvent from "./strings/selectEvent.ts";
-import selectendEvent from "./strings/selectendEvent.ts";
-import selectstartEvent from "./strings/selectstartEvent.ts";
-
-import mouseSwipeEvents from "./strings/mouseSwipeEvents.ts";
-import mouseClickEvents from "./strings/mouseClickEvents.ts";
-import mouseclickEvent from "./strings/mouseclickEvent.ts";
-import mousedblclickEvent from "./strings/mousedblclickEvent.ts";
-import mousedownEvent from "./strings/mousedownEvent.ts";
-import mouseupEvent from "./strings/mouseupEvent.ts";
-import mousehoverEvent from "./strings/mousehoverEvent.ts";
-import mouseHoverEvents from "./strings/mouseHoverEvents.ts";
-import mouseenterEvent from "./strings/mouseenterEvent.ts";
-import mouseleaveEvent from "./strings/mouseleaveEvent.ts";
-import mouseinEvent from "./strings/mouseinEvent.ts";
-import mouseoutEvent from "./strings/mouseoutEvent.ts";
-import mouseoverEvent from "./strings/mouseoverEvent.ts";
-import mousemoveEvent from "./strings/mousemoveEvent.ts";
-import mousewheelEvent from "./strings/mousewheelEvent.ts";
-
-import touchEvents from "./strings/touchEvents.ts";
-import touchstartEvent from "./strings/touchstartEvent.ts";
-import touchmoveEvent from "./strings/touchmoveEvent.ts";
-import touchcancelEvent from "./strings/touchcancelEvent.ts";
-import touchendEvent from "./strings/touchendEvent.ts";
-
-import pointercancelEvent from "./strings/pointercancelEvent.ts";
-import pointerdownEvent from "./strings/pointerdownEvent.ts";
-import pointerleaveEvent from "./strings/pointerleaveEvent.ts";
-import pointermoveEvent from "./strings/pointermoveEvent.ts";
-import pointerupEvent from "./strings/pointerupEvent.ts";
-
-import focusEvents from "./strings/focusEvents.ts";
-import focusEvent from "./strings/focusEvent.ts";
-import focusinEvent from "./strings/focusinEvent.ts";
-import focusoutEvent from "./strings/focusoutEvent.ts";
-import focusableSelector from "./strings/focusableSelector.ts";
-
-import gesturechangeEvent from "./strings/gesturechangeEvent.ts";
-import gestureendEvent from "./strings/gestureendEvent.ts";
-import gesturestartEvent from "./strings/gesturestartEvent.ts";
-
-import keyboardEventKeys from "./strings/keyboardEventKeys.ts";
-import keydownEvent from "./strings/keydownEvent.ts";
-import keyupEvent from "./strings/keyupEvent.ts";
-import keypressEvent from "./strings/keypressEvent.ts";
-import keyAlt from "./strings/keyAlt.ts";
-import keyArrowDown from "./strings/keyArrowDown.ts";
-import keyArrowUp from "./strings/keyArrowUp.ts";
-import keyArrowLeft from "./strings/keyArrowLeft.ts";
-import keyArrowRight from "./strings/keyArrowRight.ts";
-import keyBackspace from "./strings/keyBackspace.ts";
-import keyCapsLock from "./strings/keyCapsLock.ts";
-import keyControl from "./strings/keyControl.ts";
-import keyDelete from "./strings/keyDelete.ts";
-import keyEnter from "./strings/keyEnter.ts";
-import keyNumpadEnter from "./strings/keyNumpadEnter.ts";
-import keyEscape from "./strings/keyEscape.ts";
-import keyInsert from "./strings/keyInsert.ts";
-import keyMeta from "./strings/keyMeta.ts";
-import keyPause from "./strings/keyPause.ts";
-import keyScrollLock from "./strings/keyScrollLock.ts";
-import keyShift from "./strings/keyShift.ts";
-import keySpace from "./strings/keySpace.ts";
-import keyTab from "./strings/keyTab.ts";
-
-import animationDuration from "./strings/animationDuration.ts";
-import animationDelay from "./strings/animationDelay.ts";
-import animationName from "./strings/animationName.ts";
-import animationEndEvent from "./strings/animationEndEvent.ts";
-import transitionDuration from "./strings/transitionDuration.ts";
-import transitionDelay from "./strings/transitionDelay.ts";
-import transitionEndEvent from "./strings/transitionEndEvent.ts";
-import transitionProperty from "./strings/transitionProperty.ts";
-
-import addEventListener from "./strings/addEventListener.ts";
-import removeEventListener from "./strings/removeEventListener.ts";
-import bezierEasings from "./strings/bezierEasings.ts";
-
-import offsetHeight from "./strings/offsetHeight.ts";
-import offsetWidth from "./strings/offsetWidth.ts";
-import scrollHeight from "./strings/scrollHeight.ts";
-import scrollWidth from "./strings/scrollWidth.ts";
-import tabindex from "./strings/tabindex.ts";
-
-import userAgentData from "./strings/userAgentData.ts";
-import userAgent from "./strings/userAgent.ts";
+export { DOMContentLoadedEvent } from "./strings/DOMContentLoadedEvent.ts";
+export { DOMMouseScrollEvent } from "./strings/DOMMouseScrollEvent.ts";
+export { abortEvent } from "./strings/abortEvent.ts";
+export { addEventListener } from "./strings/addEventListener.ts";
+export { animationDelay } from "./strings/animationDelay.ts";
+export { animationDuration } from "./strings/animationDuration.ts";
+export { animationEndEvent } from "./strings/animationEndEvent.ts";
+export { animationName } from "./strings/animationName.ts";
+export { ariaChecked } from "./strings/ariaChecked.ts";
+export { ariaDescribedBy } from "./strings/ariaDescribedBy.ts";
+export { ariaDescription } from "./strings/ariaDescription.ts";
+export { ariaExpanded } from "./strings/ariaExpanded.ts";
+export { ariaHasPopup } from "./strings/ariaHasPopup.ts";
+export { ariaHidden } from "./strings/ariaHidden.ts";
+export { ariaLabel } from "./strings/ariaLabel.ts";
+export { ariaLabelledBy } from "./strings/ariaLabelledBy.ts";
+export { ariaModal } from "./strings/ariaModal.ts";
+export { ariaPressed } from "./strings/ariaPressed.ts";
+export { ariaSelected } from "./strings/ariaSelected.ts";
+export { ariaValueMax } from "./strings/ariaValueMax.ts";
+export { ariaValueMin } from "./strings/ariaValueMin.ts";
+export { ariaValueNow } from "./strings/ariaValueNow.ts";
+export { ariaValueText } from "./strings/ariaValueText.ts";
+export { beforeunloadEvent } from "./strings/beforeunloadEvent.ts";
+export { bezierEasings } from "./strings/bezierEasings.ts";
+export { blurEvent } from "./strings/blurEvent.ts";
+export { changeEvent } from "./strings/changeEvent.ts";
+export { contextmenuEvent } from "./strings/contextmenuEvent.ts";
+export { dragEvent } from "./strings/dragEvent.ts";
+export { dragendEvent } from "./strings/dragendEvent.ts";
+export { dragenterEvent } from "./strings/dragenterEvent.ts";
+export { dragleaveEvent } from "./strings/dragleaveEvent.ts";
+export { dragoverEvent } from "./strings/dragoverEvent.ts";
+export { dragstartEvent } from "./strings/dragstartEvent.ts";
+export { errorEvent } from "./strings/errorEvent.ts";
+export { focusEvent } from "./strings/focusEvent.ts";
+export { focusEvents } from "./strings/focusEvents.ts";
+export { focusableSelector } from "./strings/focusableSelector.ts";
+export { focusinEvent } from "./strings/focusinEvent.ts";
+export { focusoutEvent } from "./strings/focusoutEvent.ts";
+export { gesturechangeEvent } from "./strings/gesturechangeEvent.ts";
+export { gestureendEvent } from "./strings/gestureendEvent.ts";
+export { gesturestartEvent } from "./strings/gesturestartEvent.ts";
+export { keyAlt } from "./strings/keyAlt.ts";
+export { keyArrowDown } from "./strings/keyArrowDown.ts";
+export { keyArrowLeft } from "./strings/keyArrowLeft.ts";
+export { keyArrowRight } from "./strings/keyArrowRight.ts";
+export { keyArrowUp } from "./strings/keyArrowUp.ts";
+export { keyBackspace } from "./strings/keyBackspace.ts";
+export { keyCapsLock } from "./strings/keyCapsLock.ts";
+export { keyControl } from "./strings/keyControl.ts";
+export { keyDelete } from "./strings/keyDelete.ts";
+export { keyEnter } from "./strings/keyEnter.ts";
+export { keyEscape } from "./strings/keyEscape.ts";
+export { keyInsert } from "./strings/keyInsert.ts";
+export { keyMeta } from "./strings/keyMeta.ts";
+export { keyNumpadEnter } from "./strings/keyNumpadEnter.ts";
+export { keyPause } from "./strings/keyPause.ts";
+export { keyScrollLock } from "./strings/keyScrollLock.ts";
+export { keyShift } from "./strings/keyShift.ts";
+export { keySpace } from "./strings/keySpace.ts";
+export { keyTab } from "./strings/keyTab.ts";
+export { keyboardEventKeys } from "./strings/keyboardEventKeys.ts";
+export { keydownEvent } from "./strings/keydownEvent.ts";
+export { keypressEvent } from "./strings/keypressEvent.ts";
+export { keyupEvent } from "./strings/keyupEvent.ts";
+export { loadEvent } from "./strings/loadEvent.ts";
+export { loadstartEvent } from "./strings/loadstartEvent.ts";
+export { mouseClickEvents } from "./strings/mouseClickEvents.ts";
+export { mouseHoverEvents } from "./strings/mouseHoverEvents.ts";
+export { mouseSwipeEvents } from "./strings/mouseSwipeEvents.ts";
+export { mouseclickEvent } from "./strings/mouseclickEvent.ts";
+export { mousedblclickEvent } from "./strings/mousedblclickEvent.ts";
+export { mousedownEvent } from "./strings/mousedownEvent.ts";
+export { mouseenterEvent } from "./strings/mouseenterEvent.ts";
+export { mousehoverEvent } from "./strings/mousehoverEvent.ts";
+export { mouseinEvent } from "./strings/mouseinEvent.ts";
+export { mouseleaveEvent } from "./strings/mouseleaveEvent.ts";
+export { mousemoveEvent } from "./strings/mousemoveEvent.ts";
+export { mouseoutEvent } from "./strings/mouseoutEvent.ts";
+export { mouseoverEvent } from "./strings/mouseoverEvent.ts";
+export { mouseupEvent } from "./strings/mouseupEvent.ts";
+export { mousewheelEvent } from "./strings/mousewheelEvent.ts";
+export { moveEvent } from "./strings/moveEvent.ts";
+export { nativeEvents } from "./strings/nativeEvents.ts";
+export { offsetHeight } from "./strings/offsetHeight.ts";
+export { offsetWidth } from "./strings/offsetWidth.ts";
+export { orientationchangeEvent } from "./strings/orientationchangeEvent.ts";
+export { pointercancelEvent } from "./strings/pointercancelEvent.ts";
+export { pointerdownEvent } from "./strings/pointerdownEvent.ts";
+export { pointerleaveEvent } from "./strings/pointerleaveEvent.ts";
+export { pointermoveEvent } from "./strings/pointermoveEvent.ts";
+export { pointerupEvent } from "./strings/pointerupEvent.ts";
+export { readystatechangeEvent } from "./strings/readystatechangeEvent.ts";
+export { removeEventListener } from "./strings/removeEventListener.ts";
+export { resetEvent } from "./strings/resetEvent.ts";
+export { resizeEvent } from "./strings/resizeEvent.ts";
+export { scrollEvent } from "./strings/scrollEvent.ts";
+export { scrollHeight } from "./strings/scrollHeight.ts";
+export { scrollWidth } from "./strings/scrollWidth.ts";
+export { selectEvent } from "./strings/selectEvent.ts";
+export { selectendEvent } from "./strings/selectendEvent.ts";
+export { selectstartEvent } from "./strings/selectstartEvent.ts";
+export { submitEvent } from "./strings/submitEvent.ts";
+export { tabindex } from "./strings/tabindex.ts";
+export { touchEvents } from "./strings/touchEvents.ts";
+export { touchcancelEvent } from "./strings/touchcancelEvent.ts";
+export { touchendEvent } from "./strings/touchendEvent.ts";
+export { touchmoveEvent } from "./strings/touchmoveEvent.ts";
+export { touchstartEvent } from "./strings/touchstartEvent.ts";
+export { transitionDelay } from "./strings/transitionDelay.ts";
+export { transitionDuration } from "./strings/transitionDuration.ts";
+export { transitionEndEvent } from "./strings/transitionEndEvent.ts";
+export { transitionProperty } from "./strings/transitionProperty.ts";
+export { unloadEvent } from "./strings/unloadEvent.ts";
+export { userAgent } from "./strings/userAgent.ts";
+export { userAgentData } from "./strings/userAgentData.ts";
 
 // boolean
-import isMobile from "./boolean/isMobile.ts";
-import isApple from "./boolean/isApple.ts";
-import isFirefox from "./boolean/isFirefox.ts";
-import isWebKit from "./boolean/isWebKit.ts";
-import support3DTransform from "./boolean/support3DTransform.ts";
-import supportPassive from "./boolean/supportPassive.ts";
-import supportTransform from "./boolean/supportTransform.ts";
-import supportTouch from "./boolean/supportTouch.ts";
-import supportAnimation from "./boolean/supportAnimation.ts";
-import supportTransition from "./boolean/supportTransition.ts";
+export { isApple } from "./boolean/isApple.ts";
+export { isFirefox } from "./boolean/isFirefox.ts";
+export { isMobile } from "./boolean/isMobile.ts";
+export { isWebKit } from "./boolean/isWebKit.ts";
+export { prefersReducedMotion } from "./boolean/prefersReducedMotion.ts";
+export { support3DTransform } from "./boolean/support3DTransform.ts";
+export { supportAnimation } from "./boolean/supportAnimation.ts";
+export { supportPassive } from "./boolean/supportPassive.ts";
+export { supportTouch } from "./boolean/supportTouch.ts";
+export { supportTransform } from "./boolean/supportTransform.ts";
+export { supportTransition } from "./boolean/supportTransition.ts";
 
 // attributes
-import getAttribute from "./attr/getAttribute.ts";
-import getAttributeNS from "./attr/getAttributeNS.ts";
-import hasAttribute from "./attr/hasAttribute.ts";
-import hasAttributeNS from "./attr/hasAttributeNS.ts";
-import setAttribute from "./attr/setAttribute.ts";
-import setAttributeNS from "./attr/setAttributeNS.ts";
-import removeAttribute from "./attr/removeAttribute.ts";
-import removeAttributeNS from "./attr/removeAttributeNS.ts";
+export { getAttribute } from "./attr/getAttribute.ts";
+export { getAttributeNS } from "./attr/getAttributeNS.ts";
+export { hasAttribute } from "./attr/hasAttribute.ts";
+export { hasAttributeNS } from "./attr/hasAttributeNS.ts";
+export { removeAttribute } from "./attr/removeAttribute.ts";
+export { removeAttributeNS } from "./attr/removeAttributeNS.ts";
+export { setAttribute } from "./attr/setAttribute.ts";
+export { setAttributeNS } from "./attr/setAttributeNS.ts";
 
 // class
-import addClass from "./class/addClass.ts";
-import removeClass from "./class/removeClass.ts";
-import hasClass from "./class/hasClass.ts";
+export { addClass } from "./class/addClass.ts";
+export { hasClass } from "./class/hasClass.ts";
+export { removeClass } from "./class/removeClass.ts";
+export { toggleClass } from "./class/toggleClass.ts";
 
 // event
-import on from "./event/on.ts";
-import off from "./event/off.ts";
-import one from "./event/one.ts";
+export { off } from "./event/off.ts";
+export { on } from "./event/on.ts";
+export { one } from "./event/one.ts";
 
 // blocks
-import documentBody from "./blocks/documentBody.ts";
-import documentElement from "./blocks/documentElement.ts";
-import documentHead from "./blocks/documentHead.ts";
+export { documentBody } from "./blocks/documentBody.ts";
+export { documentElement } from "./blocks/documentElement.ts";
+export { documentHead } from "./blocks/documentHead.ts";
 
 // misc
-import ArrayFrom from "./misc/ArrayFrom.ts";
-import Data from "./misc/data.ts";
-import getInstance from "./misc/getInstance.ts";
-import capitalize from "./misc/capitalize.ts";
-import camelCase from "./misc/camelCase.ts";
-import createElement from "./misc/createElement.ts";
-import createElementNS from "./misc/createElementNS.ts";
-import dispatchEvent from "./misc/dispatchEvent.ts";
-import distinct from "./misc/distinct.ts";
-import emulateAnimationEnd from "./misc/emulateAnimationEnd.ts";
-import emulateTransitionEnd from "./misc/emulateTransitionEnd.ts";
-import Float32ArrayFrom from "./misc/Float32ArrayFrom.ts";
-import Float64ArrayFrom from "./misc/Float64ArrayFrom.ts";
-import focus from "./misc/focus.ts";
-import kebabCase from "./misc/kebabCase.ts";
-import noop from "./misc/noop.ts";
-import normalizeOptions from "./misc/normalizeOptions.ts";
-import normalizeValue from "./misc/normalizeValue.ts";
-import ObjectAssign from "./misc/ObjectAssign.ts";
-import ObjectEntries from "./misc/ObjectEntries.ts";
-import ObjectHasOwn from "./misc/ObjectHasOwn.ts";
-import ObjectKeys from "./misc/ObjectKeys.ts";
-import ObjectValues from "./misc/ObjectValues.ts";
-import ObjectFromEntries from "./misc/ObjectFromEntries.ts";
-import createCustomEvent from "./misc/createCustomEvent.ts";
-import passiveHandler from "./misc/passiveHandler.ts";
-import reflow from "./misc/reflow.ts";
-import setElementStyle from "./misc/setElementStyle.ts";
-import Timer from "./misc/timer.ts";
-import toLowerCase from "./misc/toLowerCase.ts";
-import toUpperCase from "./misc/toUpperCase.ts";
-import {
-  addFocusTrap,
+export { ArrayFrom } from "./misc/ArrayFrom.ts";
+export { Float32ArrayFrom } from "./misc/Float32ArrayFrom.ts";
+export { Float64ArrayFrom } from "./misc/Float64ArrayFrom.ts";
+export { ObjectAssign } from "./misc/ObjectAssign.ts";
+export { ObjectEntries } from "./misc/ObjectEntries.ts";
+export { ObjectFromEntries } from "./misc/ObjectFromEntries.ts";
+export { ObjectHasOwn } from "./misc/ObjectHasOwn.ts";
+export { ObjectKeys } from "./misc/ObjectKeys.ts";
+export { ObjectValues } from "./misc/ObjectValues.ts";
+export { camelCase } from "./misc/camelCase.ts";
+export { capitalize } from "./misc/capitalize.ts";
+export { createCustomEvent } from "./misc/createCustomEvent.ts";
+export { createElement } from "./misc/createElement.ts";
+export { createElementNS } from "./misc/createElementNS.ts";
+export { Data } from "./misc/data.ts";
+export { debounce } from "./misc/debounce.ts";
+export { dispatchEvent } from "./misc/dispatchEvent.ts";
+export { distinct } from "./misc/distinct.ts";
+export { emulateAnimationEnd } from "./misc/emulateAnimationEnd.ts";
+export { emulateTransitionEnd } from "./misc/emulateTransitionEnd.ts";
+export { focus } from "./misc/focus.ts";
+export {
   handleKeyboardNavigation,
   hasFocusTrap,
+  addFocusTrap,
   removeFocusTrap,
   toggleFocusTrap,
 } from "./misc/focusTrap.ts";
+export type { FocusableElement } from "./misc/focusTrap.ts";
+export { getInstance } from "./misc/getInstance.ts";
+export { kebabCase } from "./misc/kebabCase.ts";
+export { noop } from "./misc/noop.ts";
+export { normalizeOptions } from "./misc/normalizeOptions.ts";
+export { normalizeValue } from "./misc/normalizeValue.ts";
+export { passiveHandler } from "./misc/passiveHandler.ts";
+export { reflow } from "./misc/reflow.ts";
+export { setElementStyle } from "./misc/setElementStyle.ts";
+export { throttle } from "./misc/throttle.ts";
+export { Timer } from "./misc/timer.ts";
+export { toLowerCase } from "./misc/toLowerCase.ts";
+export { toUpperCase } from "./misc/toUpperCase.ts";
 
 // get
-import getBoundingClientRect from "./get/getBoundingClientRect.ts";
-import getDocument from "./get/getDocument.ts";
-import getDocumentBody from "./get/getDocumentBody.ts";
-import getDocumentElement from "./get/getDocumentElement.ts";
-import getDocumentHead from "./get/getDocumentHead.ts";
-import getElementAnimationDuration from "./get/getElementAnimationDuration.ts";
-import getElementAnimationDelay from "./get/getElementAnimationDelay.ts";
-import getElementStyle from "./get/getElementStyle.ts";
-import getElementTransitionDuration from "./get/getElementTransitionDuration.ts";
-import getElementTransitionDelay from "./get/getElementTransitionDelay.ts";
-import getNodeName from "./get/getNodeName.ts";
-import getNodeScroll from "./get/getNodeScroll.ts";
-import getOffsetParent from "./get/getOffsetParent.ts";
-import getParentNode from "./get/getParentNode.ts";
-import getRectRelativeToOffsetParent from "./get/getRectRelativeToOffsetParent.ts";
-import getUID from "./get/getUID.ts";
-import getWindow from "./get/getWindow.ts";
+export { getBoundingClientRect } from "./get/getBoundingClientRect.ts";
+export { getDocument } from "./get/getDocument.ts";
+export { getDocumentBody } from "./get/getDocumentBody.ts";
+export { getDocumentElement } from "./get/getDocumentElement.ts";
+export { getDocumentHead } from "./get/getDocumentHead.ts";
+export { getElementAnimationDelay } from "./get/getElementAnimationDelay.ts";
+export { getElementAnimationDuration } from "./get/getElementAnimationDuration.ts";
+export { getElementStyle } from "./get/getElementStyle.ts";
+export { getElementTransitionDelay } from "./get/getElementTransitionDelay.ts";
+export { getElementTransitionDuration } from "./get/getElementTransitionDuration.ts";
+export { getNodeName } from "./get/getNodeName.ts";
+export { getNodeScroll } from "./get/getNodeScroll.ts";
+export { getOffsetParent } from "./get/getOffsetParent.ts";
+export { getParentNode } from "./get/getParentNode.ts";
+export { getRectRelativeToOffsetParent } from "./get/getRectRelativeToOffsetParent.ts";
+export { getScrollParent } from "./get/getScrollParent.ts";
+export { getScrollbarWidth } from "./get/getScrollbarWidth.ts";
+export { getUID } from "./get/getUID.ts";
+export { getWindow } from "./get/getWindow.ts";
 
 // is
-import isArray from "./is/isArray.ts";
-import isCanvas from "./is/isCanvas.ts";
-import isDocument from "./is/isDocument.ts";
-import isCustomElement from "./is/isCustomElement.ts";
-import isElement from "./is/isElement.ts";
-import isElementInScrollRange from "./is/isElementInScrollRange.ts";
-import isElementInViewport from "./is/isElementInViewport.ts";
-import isElementsArray from "./is/isElementsArray.ts";
-import isFunction from "./is/isFunction.ts";
-import isObject from "./is/isObject.ts";
-import isHTMLCollection from "./is/isHTMLCollection.ts";
-import isHTMLElement from "./is/isHTMLElement.ts";
-import isHTMLImageElement from "./is/isHTMLImageElement.ts";
-import isJSON from "./is/isJSON.ts";
-import isMap from "./is/isMap.ts";
-import isWeakMap from "./is/isWeakMap.ts";
-import isMedia from "./is/isMedia.ts";
-import isNode from "./is/isNode.ts";
-import isNodeList from "./is/isNodeList.ts";
-import isNumber from "./is/isNumber.ts";
-import isRTL from "./is/isRTL.ts";
-import isScaledElement from "./is/isScaledElement.ts";
-import isShadowRoot from "./is/isShadowRoot.ts";
-import isString from "./is/isString.ts";
-import isSVGElement from "./is/isSVGElement.ts";
-import isTableElement from "./is/isTableElement.ts";
-import isWindow from "./is/isWindow.ts";
+export { isArray } from "./is/isArray.ts";
+export { isCanvas } from "./is/isCanvas.ts";
+export { isCustomElement } from "./is/isCustomElement.ts";
+export { isDocument } from "./is/isDocument.ts";
+export { isElement } from "./is/isElement.ts";
+export { isElementInScrollRange } from "./is/isElementInScrollRange.ts";
+export { isElementInViewport } from "./is/isElementInViewport.ts";
+export { isElementsArray } from "./is/isElementsArray.ts";
+export { isFocusable } from "./is/isFocusable.ts";
+export { isFunction } from "./is/isFunction.ts";
+export { isHTMLCollection } from "./is/isHTMLCollection.ts";
+export { isHTMLElement } from "./is/isHTMLElement.ts";
+export { isHTMLImageElement } from "./is/isHTMLImageElement.ts";
+export { isJSON } from "./is/isJSON.ts";
+export { isMap } from "./is/isMap.ts";
+export { isMedia } from "./is/isMedia.ts";
+export { isNode } from "./is/isNode.ts";
+export { isNodeList } from "./is/isNodeList.ts";
+export { isNumber } from "./is/isNumber.ts";
+export { isObject } from "./is/isObject.ts";
+export { isRTL } from "./is/isRTL.ts";
+export { isSVGElement } from "./is/isSVGElement.ts";
+export { isScaledElement } from "./is/isScaledElement.ts";
+export { isShadowRoot } from "./is/isShadowRoot.ts";
+export { isString } from "./is/isString.ts";
+export { isTableElement } from "./is/isTableElement.ts";
+export { isVisible } from "./is/isVisible.ts";
+export { isWeakMap } from "./is/isWeakMap.ts";
+export { isWindow } from "./is/isWindow.ts";
 
 // selectors
-import closest from "./selectors/closest.ts";
-import querySelector from "./selectors/querySelector.ts";
-import getCustomElements from "./selectors/getCustomElements.ts";
-import getElementById from "./selectors/getElementById.ts";
-import querySelectorAll from "./selectors/querySelectorAll.ts";
-import getElementsByTagName from "./selectors/getElementsByTagName.ts";
-import getElementsByClassName from "./selectors/getElementsByClassName.ts";
-import matches from "./selectors/matches.ts";
+export { closest } from "./selectors/closest.ts";
+export { getCustomElements } from "./selectors/getCustomElements.ts";
+export { getElementById } from "./selectors/getElementById.ts";
+export { getElementsByClassName } from "./selectors/getElementsByClassName.ts";
+export { getElementsByTagName } from "./selectors/getElementsByTagName.ts";
+export { getFocusableElements } from "./selectors/getFocusableElements.ts";
+export { matches } from "./selectors/matches.ts";
+export { querySelector } from "./selectors/querySelector.ts";
+export { querySelectorAll } from "./selectors/querySelectorAll.ts";
 
-export {
-  // strings
-  abortEvent,
-  // class
-  addClass,
-  addEventListener,
-  addFocusTrap,
-  animationDelay,
-  animationDuration,
-  animationEndEvent,
-  animationName,
-  ariaChecked,
-  ariaDescribedBy,
-  ariaDescription,
-  ariaExpanded,
-  ariaHasPopup,
-  ariaHidden,
-  ariaLabel,
-  ariaLabelledBy,
-  ariaModal,
-  ariaPressed,
-  ariaSelected,
-  ariaValueMax,
-  ariaValueMin,
-  ariaValueNow,
-  ariaValueText,
-  ArrayFrom,
-  beforeunloadEvent,
-  bezierEasings,
-  blurEvent,
-  camelCase,
-  capitalize,
-  changeEvent,
-  closest,
-  contextmenuEvent,
-  createCustomEvent,
-  createElement,
-  createElementNS,
-  Data,
-  dispatchEvent,
-  distinct,
-  documentBody,
-  documentElement,
-  documentHead,
-  DOMContentLoadedEvent,
-  DOMMouseScrollEvent,
-  dragendEvent,
-  dragenterEvent,
-  dragEvent,
-  dragleaveEvent,
-  dragoverEvent,
-  dragstartEvent,
-  emulateAnimationEnd,
-  emulateTransitionEnd,
-  errorEvent,
-  Float32ArrayFrom,
-  Float64ArrayFrom,
-  focus,
-  focusableSelector,
-  focusEvent,
-  focusEvents,
-  focusinEvent,
-  focusoutEvent,
-  gesturechangeEvent,
-  gestureendEvent,
-  gesturestartEvent,
-  getAttribute,
-  getAttributeNS,
-  getBoundingClientRect,
-  getCustomElements,
-  getDocument,
-  getDocumentBody,
-  getDocumentElement,
-  getDocumentHead,
-  getElementAnimationDelay,
-  getElementAnimationDuration,
-  getElementById,
-  getElementsByClassName,
-  getElementsByTagName,
-  getElementStyle,
-  getElementTransitionDelay,
-  getElementTransitionDuration,
-  getInstance,
-  getNodeName,
-  getNodeScroll,
-  getOffsetParent,
-  getParentNode,
-  getRectRelativeToOffsetParent,
-  getUID,
-  getWindow,
-  handleKeyboardNavigation,
-  hasAttribute,
-  hasAttributeNS,
-  hasClass,
-  hasFocusTrap,
-  isApple,
-  isArray,
-  isCanvas,
-  isCustomElement,
-  isDocument,
-  isElement,
-  isElementInScrollRange,
-  isElementInViewport,
-  isElementsArray,
-  isFirefox,
-  isFunction,
-  isHTMLCollection,
-  isHTMLElement,
-  isHTMLImageElement,
-  isJSON,
-  isMap,
-  isMedia,
-  isMobile,
-  isNode,
-  isNodeList,
-  isNumber,
-  isObject,
-  isRTL,
-  isScaledElement,
-  isShadowRoot,
-  isString,
-  isSVGElement,
-  isTableElement,
-  isWeakMap,
-  isWebKit,
-  isWindow,
-  kebabCase,
-  keyAlt,
-  keyArrowDown,
-  keyArrowLeft,
-  keyArrowRight,
-  keyArrowUp,
-  keyBackspace,
-  keyboardEventKeys,
-  keyCapsLock,
-  keyControl,
-  keyDelete,
-  keydownEvent,
-  keyEnter,
-  keyEscape,
-  keyInsert,
-  keyMeta,
-  keyNumpadEnter,
-  keyPause,
-  keypressEvent,
-  keyScrollLock,
-  keyShift,
-  keySpace,
-  keyTab,
-  keyupEvent,
-  loadEvent,
-  loadstartEvent,
-  matches,
-  mouseclickEvent,
-  mouseClickEvents,
-  mousedblclickEvent,
-  mousedownEvent,
-  mouseenterEvent,
-  mousehoverEvent,
-  mouseHoverEvents,
-  mouseinEvent,
-  mouseleaveEvent,
-  mousemoveEvent,
-  mouseoutEvent,
-  mouseoverEvent,
-  mouseSwipeEvents,
-  mouseupEvent,
-  mousewheelEvent,
-  moveEvent,
-  nativeEvents,
-  noop,
-  normalizeOptions,
-  normalizeValue,
-  ObjectAssign,
-  ObjectEntries,
-  ObjectFromEntries,
-  ObjectHasOwn,
-  ObjectKeys,
-  ObjectValues,
-  off,
-  offsetHeight,
-  offsetWidth,
-  on,
-  one,
-  orientationchangeEvent,
-  passiveHandler,
-  pointercancelEvent,
-  pointerdownEvent,
-  pointerleaveEvent,
-  pointermoveEvent,
-  pointerupEvent,
-  querySelector,
-  querySelectorAll,
-  readystatechangeEvent,
-  reflow,
-  removeAttribute,
-  removeAttributeNS,
-  removeClass,
-  removeEventListener,
-  removeFocusTrap,
-  resetEvent,
-  resizeEvent,
-  scrollEvent,
-  scrollHeight,
-  scrollWidth,
-  selectendEvent,
-  selectEvent,
-  selectstartEvent,
-  setAttribute,
-  setAttributeNS,
-  setElementStyle,
-  submitEvent,
-  support3DTransform,
-  supportAnimation,
-  supportPassive,
-  supportTouch,
-  supportTransform,
-  supportTransition,
-  tabindex,
-  Timer,
-  toggleFocusTrap,
-  toLowerCase,
-  touchcancelEvent,
-  touchendEvent,
-  touchEvents,
-  touchmoveEvent,
-  touchstartEvent,
-  toUpperCase,
-  transitionDelay,
-  transitionDuration,
-  transitionEndEvent,
-  transitionProperty,
-  unloadEvent,
-  userAgent,
-  userAgentData,
-  version,
-  // types
-  // type AnimationEvent,
-  // type AnimationEventHandler,
-  // type BoundingClientRect,
-  // type ChangeEvent,
-  // type ChangeEventHandler,
-  // type ClipboardEvent,
-  // type ClipboardEventHandler,
-  // type CompositionEvent,
-  // type CompositionEventHandler,
-  // type CSS4Declaration,
-  // type CustomElement,
-  // type DragEvent,
-  // type DragEventHandler,
-  // type FocusableElement,
-  // type FocusEvent,
-  // type FocusEventHandler,
-  // type FormEvent,
-  // type FormEventHandler,
-  // type KeyboardEvent,
-  // type KeyboardEventHandler,
-  // type MouseEvent,
-  // type MouseEventHandler,
-  // type NativeEvent,
-  // type NativeEventHandler,
-  // type NavigatorUA,
-  // type NavigatorUABrand,
-  // type NavigatorUAData,
-  // type OffsetRect,
-  // type OriginalEvent,
-  // type PointerEvent,
-  // type PointerEventHandler,
-  // type PossibleEventTarget,
-  // type TouchEvent,
-  // type TouchEventHandler,
-  // type TransitionEvent,
-  // type TransitionEventHandler,
-  // type UIEvent,
-  // type UIEventHandler,
-  // type WheelEvent,
-  // type WheelEventHandler,
-};
-
-export type { FocusableElement } from "./misc/focusTrap.ts";
-export type {
-  NavigatorUA,
-  NavigatorUABrand,
-  NavigatorUAData,
-} from "./interface/navigatorUA.d.ts";
+export type { NavigatorUA, NavigatorUABrand, NavigatorUAData } from "./interface/navigatorUA.d.ts";
 export type { OffsetRect } from "./interface/offsetRect.d.ts";
 export type { OriginalEvent } from "./interface/originalEvent.d.ts";
 export type { BoundingClientRect } from "./interface/boundingClientRect.d.ts";

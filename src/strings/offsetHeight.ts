@@ -1,5 +1,4 @@
 /**
  * A global namespace for `offsetHeight` property.
  */
-const offsetHeight = "offsetHeight";
-export default offsetHeight;
+export const offsetHeight = "offsetHeight";

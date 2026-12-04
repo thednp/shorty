@@ -1,24 +1,23 @@
-import getDocument from "../get/getDocument.ts";
-import isElement from "../is/isElement.ts";
+import { getDocument } from "../get/getDocument.ts";
+import { isElement } from "../is/isElement.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
- * Utility to check if target is typeof `Element`, `Node`
- * or find one that matches a selector.
+ * Returns the first `Element` that matches a selector, or the target
+ * element when one is provided.
  *
  * @param selector the input selector or target element
  * @param parent optional node to look into
- * @return the `Element` or null
+ * @returns the `Element` or `null`
  */
-const querySelector = <T extends Element>(
+export const querySelector = <T extends Element>(
   selector: T | string,
   parent?: ParentNode,
-) => {
+): T | null => {
   if (isElement(selector)) {
     return selector as T;
   }
-  const lookUp = isElement(parent) ? parent : getDocument();
+  const lookUp = isNode(parent) ? parent : getDocument();
 
   return lookUp.querySelector<T>(selector as string);
 };
-
-export default querySelector;

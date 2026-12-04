@@ -1,3 +1,4 @@
+/** A DOMRect-like object returned by `getBoundingClientRect()`. */
 export declare interface BoundingClientRect {
   width: number;
   height: number;

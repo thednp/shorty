@@ -1,4 +1,4 @@
-import getDocument from "./getDocument.ts";
+import { getDocument } from "./getDocument.ts";
 
 /**
  * Returns the `document.documentElement` or the `<HTML>` element.
@@ -6,8 +6,5 @@ import getDocument from "./getDocument.ts";
  * @param node the reference node
  * @returns the parent `<HTML>` of the node's parent document
  */
-const getDocumentElement = (node?: Node | Document | Window) => {
-  return getDocument(node).documentElement;
-};
-
-export default getDocumentElement;
+export const getDocumentElement = (node?: Node | Document | Window): HTMLElement =>
+  getDocument(node).documentElement;

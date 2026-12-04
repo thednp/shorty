@@ -1,7 +1,5 @@
 /**
- * A global namespace for `Enter` key.
+ * A global namespace for the `NumpadEnter` key.
  * e.which = 13 equivalent
  */
-const keyNumpadEnter = "NumpadEnter";
-
-export default keyNumpadEnter;
+export const keyNumpadEnter = "NumpadEnter";

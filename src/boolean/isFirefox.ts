@@ -1,9 +1,7 @@
 /**
- * An accessor that checks for Gecko browsers. When writing this file,
- * Gecko was not supporting `userAgentData`.
+ * Checks if the current browser is a Gecko browser. When this utility
+ * was written, Gecko did not support `userAgentData`.
+ *
+ * @returns the query result
  */
-const isFirefox = () =>
-  navigator?.userAgent?.includes("Firefox") ||
-  /* istanbul ignore next @preserve */ false;
-
-export default isFirefox;
+export const isFirefox = (): boolean => !!navigator?.userAgent?.includes("Firefox");

@@ -1,5 +1,4 @@
 /**
  * A global namespace for aria-pressed.
  */
-const ariaPressed = "aria-pressed";
-export default ariaPressed;
+export const ariaPressed = "aria-pressed";

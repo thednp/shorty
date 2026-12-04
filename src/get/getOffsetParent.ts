@@ -1,68 +1,88 @@
-import isElement from "../is/isElement.ts";
-import isHTMLElement from "../is/isHTMLElement.ts";
-import getElementStyle from "./getElementStyle.ts";
-import getParentNode from "./getParentNode.ts";
-import getWindow from "./getWindow.ts";
-import getDocumentElement from "./getDocumentElement.ts";
-import isTableElement from "../is/isTableElement.ts";
-import isWebKit from "../boolean/isWebKit.ts";
-import matches from "../selectors/matches.ts";
-import getNodeName from "./getNodeName.ts";
-import isNode from "../is/isNode.ts";
+import { isElement } from "../is/isElement.ts";
+import { isHTMLElement } from "../is/isHTMLElement.ts";
+import { getElementStyle } from "./getElementStyle.ts";
+import { getParentNode } from "./getParentNode.ts";
+import { getWindow } from "./getWindow.ts";
+import { getDocumentElement } from "./getDocumentElement.ts";
+import { isTableElement } from "../is/isTableElement.ts";
+import { isWebKit } from "../boolean/isWebKit.ts";
+import { matches } from "../selectors/matches.ts";
+import { getNodeName } from "./getNodeName.ts";
+import { isNode } from "../is/isNode.ts";
 
-const isStaticPositioned = (element: Element) => {
-  return getElementStyle(element, "position") === "static";
-};
+const topLayerSelectors = [":popover-open", ":modal"];
+const willChangeProperties = ["transform", "perspective", "filter"];
+const containProperties = ["paint", "layout", "strict", "content"];
+const traversableNodeNames = ["html", "body", "#document"];
 
-const isFixedPositioned = (element: Element) => {
-  return getElementStyle(element, "position") === "fixed";
-};
+/** `container-type` values that do not create a containing block. */
+const noContainerType = ["normal", ""];
 
-const isTopLayer = (element: Element) => {
-  return [":popover-open", ":modal"].some((selector) => {
+/** `filter` / `backdrop-filter` values that do not create a containing block. */
+const noFilter = ["none", ""];
+
+/**
+ * Checks if an element is statically positioned.
+ *
+ * @param element the target element
+ * @returns the query result
+ */
+const isStaticPositioned = (element: Element): boolean =>
+  getElementStyle(element, "position") === "static";
+
+/**
+ * Checks if an element is fixed positioned.
+ *
+ * @param element the target element
+ * @returns the query result
+ */
+const isFixedPositioned = (element: Element): boolean =>
+  getElementStyle(element, "position") === "fixed";
+
+/**
+ * Checks if an element is rendered in the top layer.
+ *
+ * @param element the target element
+ * @returns the query result
+ */
+const isTopLayer = (element: Element): boolean =>
+  topLayerSelectors.some((selector) => {
     try {
       return matches(element, selector);
-    } catch (_) {
+    } catch {
       return false;
     }
   });
-};
 
-const isContainingBlock = (
-  elementOrCss: Element | CSSStyleDeclaration,
-) => {
+/**
+ * Checks if an element or its computed style creates a containing block.
+ *
+ * @param element the target element
+ * @returns the query result
+ */
+const isContainingBlock = (element: Element): boolean => {
   const webkit = isWebKit();
-  /* istanbul ignore next @preserve */
-  const css = isElement(elementOrCss)
-    ? getComputedStyle(elementOrCss)
-    : elementOrCss;
+  const css = getComputedStyle(element);
 
-  /* istanbul ignore next @preserve */
   return (
     css.transform !== "none" ||
     css.perspective !== "none" ||
-    /* istanbul ignore next @preserve */
-    (css.containerType ? css.containerType !== "normal" : false) ||
-    /* istanbul ignore next @preserve */
-    (!webkit &&
-      (css.backdropFilter ? css.backdropFilter !== "none" : false)) ||
-    /* istanbul ignore next @preserve */
-    (!webkit &&
-      (css.filter ? css.filter !== "none" : false)) ||
-    /* istanbul ignore next @preserve */
-    ["transform", "perspective", "filter"].some((value) =>
-      (css.willChange || "").includes(value)
-    ) ||
-    /* istanbul ignore next */
-    ["paint", "layout", "strict", "content"].some((value) =>
-      (css.contain || "").includes(value)
-    )
+    !noContainerType.includes(css.containerType) ||
+    (!webkit && !noFilter.includes(css.backdropFilter)) ||
+    (!webkit && !noFilter.includes(css.filter)) ||
+    willChangeProperties.some((value) => css.willChange.includes(value)) ||
+    containProperties.some((value) => css.contain.includes(value))
   );
 };
 
-const getContainingBlock = (element: Element) => {
+/**
+ * Returns the containing block of a given element, when one exists.
+ *
+ * @param element the target element
+ * @returns the containing block or `null`
+ */
+const getContainingBlock = (element: Element): Element | null => {
   let currentNode: Node | null = getParentNode(element);
-  /* istanbul ignore next @preserve */
   while (isElement(currentNode) && !isLastTraversableNode(currentNode)) {
     if (isContainingBlock(currentNode)) {
       return currentNode;
@@ -76,21 +96,28 @@ const getContainingBlock = (element: Element) => {
   return null;
 };
 
-const isLastTraversableNode = (node: Node): boolean => {
-  return ["html", "body", "#document"].includes(getNodeName(node));
-};
+/**
+ * Checks if a node is the last traversable node in the DOM tree.
+ *
+ * @param node the target node
+ * @returns the query result
+ */
+const isLastTraversableNode = (node: Node): boolean =>
+  traversableNodeNames.includes(getNodeName(node));
 
-const getTrueOffsetParent = (element: Element) => {
-  if (
-    !isHTMLElement(element) ||
-    isFixedPositioned(element)
-  ) {
+/**
+ * Returns the raw `offsetParent` of a given element, when one exists.
+ *
+ * @param element the target element
+ * @returns the offset parent or `null`
+ */
+const getTrueOffsetParent = (element: Element): Element | null => {
+  if (!isHTMLElement(element) || isFixedPositioned(element)) {
     return null;
   }
 
   let rawOffsetParent = element.offsetParent;
 
-  /* istanbul ignore if @preserve - no idea how to test this either */
   if (getDocumentElement(element) === rawOffsetParent) {
     rawOffsetParent = rawOffsetParent.ownerDocument.body;
   }
@@ -106,7 +133,7 @@ const getTrueOffsetParent = (element: Element) => {
  * @param element the target node
  * @returns the offset parent node
  */
-const getOffsetParent = (element: Element) => {
+export const getOffsetParent = (element: Element): Element | Window | null => {
   const win = getWindow(element);
 
   if (!isNode(element) || isTopLayer(element)) {
@@ -126,15 +153,10 @@ const getOffsetParent = (element: Element) => {
 
   let offsetParent = getTrueOffsetParent(element);
 
-  while (
-    offsetParent &&
-    isTableElement(offsetParent) &&
-    isStaticPositioned(offsetParent)
-  ) {
+  while (offsetParent && isTableElement(offsetParent) && isStaticPositioned(offsetParent)) {
     offsetParent = getTrueOffsetParent(offsetParent);
   }
 
-  /* istanbul ignore else @preserve */
   if (
     offsetParent &&
     isLastTraversableNode(offsetParent) &&
@@ -146,5 +168,3 @@ const getOffsetParent = (element: Element) => {
 
   return offsetParent || getContainingBlock(element) || win;
 };
-
-export default getOffsetParent;

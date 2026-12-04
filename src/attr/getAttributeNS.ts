@@ -6,7 +6,5 @@
  * @param att attribute name
  * @returns attribute value
  */
-const getAttributeNS = (ns: string, element: Element, att: string) =>
+export const getAttributeNS = (ns: string, element: Element, att: string): string | null =>
   element.getAttributeNS(ns, att);
-
-export default getAttributeNS;

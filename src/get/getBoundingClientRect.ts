@@ -1,4 +1,4 @@
-import isHTMLElement from "../is/isHTMLElement.ts";
+import { isHTMLElement } from "../is/isHTMLElement.ts";
 import type { BoundingClientRect } from "../interface/boundingClientRect.d.ts";
 
 /**
@@ -10,20 +10,17 @@ import type { BoundingClientRect } from "../interface/boundingClientRect.d.ts";
  * @param includeScale when *true*, the target scale is also computed
  * @returns the bounding client rect object
  */
-const getBoundingClientRect = (
+export const getBoundingClientRect = (
   element: Element,
   includeScale?: boolean,
 ): BoundingClientRect => {
-  const { width, height, top, right, bottom, left } = element
-    .getBoundingClientRect();
+  const { width, height, top, right, bottom, left } = element.getBoundingClientRect();
   let scaleX = 1;
   let scaleY = 1;
 
   if (includeScale && isHTMLElement(element)) {
     const { offsetWidth, offsetHeight } = element;
-    /* istanbul ignore next @preserve */
     scaleX = offsetWidth > 0 ? Math.round(width) / offsetWidth : 1;
-    /* istanbul ignore next @preserve */
     scaleY = offsetHeight > 0 ? Math.round(height) / offsetHeight : 1;
   }
 
@@ -38,5 +35,3 @@ const getBoundingClientRect = (
     y: top / scaleY,
   };
 };
-
-export default getBoundingClientRect;

@@ -1,5 +1,5 @@
-import isHTMLElement from "./isHTMLElement.ts";
-import getBoundingClientRect from "../get/getBoundingClientRect.ts";
+import { isHTMLElement } from "./isHTMLElement.ts";
+import { getBoundingClientRect } from "../get/getBoundingClientRect.ts";
 
 /**
  * Checks if a target `Element` is affected by scale.
@@ -9,12 +9,9 @@ import getBoundingClientRect from "../get/getBoundingClientRect.ts";
  * @param element target
  * @returns the query result
  */
-const isScaledElement = (element?: Element): boolean => {
+export const isScaledElement = (element?: Element): boolean => {
   if (!isHTMLElement(element)) return false;
   const { width, height } = getBoundingClientRect(element);
   const { offsetWidth, offsetHeight } = element;
-  return Math.round(width) !== offsetWidth ||
-    Math.round(height) !== offsetHeight;
+  return Math.round(width) !== offsetWidth || Math.round(height) !== offsetHeight;
 };
-
-export default isScaledElement;

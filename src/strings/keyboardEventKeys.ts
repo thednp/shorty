@@ -1,7 +1,7 @@
 /**
  * A global namespace for keyboard event keys.
  */
-const keyboardEventKeys = {
+export const keyboardEventKeys = {
   Backspace: "Backspace", // 8
   Tab: "Tab", // 9
   Enter: "Enter", // 13
@@ -11,7 +11,7 @@ const keyboardEventKeys = {
   Pause: "Pause", // 19
   CapsLock: "CapsLock", // 20
   Escape: "Escape", // 27
-  Scape: "Space", // 32
+  Space: "Space", // 32
   ArrowLeft: "ArrowLeft", // 37
   ArrowUp: "ArrowUp", // 38
   ArrowRight: "ArrowRight", // 39
@@ -22,5 +22,3 @@ const keyboardEventKeys = {
   ContextMenu: "ContextMenu", // 93
   ScrollLock: "ScrollLock", // 145
 };
-
-export default keyboardEventKeys;

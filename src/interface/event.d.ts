@@ -1,5 +1,5 @@
 /**
- * Type definitions addapted from React 18.2
+ * Type definitions adapted from React 18.2
  * Project: https://react.dev/
  */
 
@@ -17,7 +17,6 @@ type NativeUIEvent = UIEvent;
 type NativeWheelEvent = WheelEvent;
 
 interface AbstractView {
-  styleMedia: StyleMedia;
   document: Document;
 }
 
@@ -50,29 +49,33 @@ interface BaseEvent<E = Event, C = unknown, T = unknown> {
  * This might be a child element to the element on which the event listener is registered.
  * If you thought this should be `EventTarget & T`, see https://github.com/DefinitelyTyped/DefinitelyTyped/issues/11508#issuecomment-256045682
  */
-type NativeEvent<T extends EventTarget = HTMLElement, E = Event> = BaseEvent<
-  E,
-  T,
-  T
->;
+export type NativeEvent<T extends EventTarget = HTMLElement, E = Event> = BaseEvent<E, T, T>;
 
-interface ClipboardEvent<T extends EventTarget = HTMLElement>
-  extends NativeEvent<T, NativeClipboardEvent> {
+export interface ClipboardEvent<T extends EventTarget = HTMLElement> extends NativeEvent<
+  T,
+  NativeClipboardEvent
+> {
   clipboardData: DataTransfer;
 }
 
-interface CompositionEvent<T extends EventTarget = HTMLElement>
-  extends NativeEvent<T, NativeCompositionEvent> {
+export interface CompositionEvent<T extends EventTarget = HTMLElement> extends NativeEvent<
+  T,
+  NativeCompositionEvent
+> {
   data: string;
 }
 
-interface DragEvent<T extends EventTarget = HTMLElement>
-  extends MouseEvent<T, NativeDragEvent> {
+export interface DragEvent<T extends EventTarget = HTMLElement> extends MouseEvent<
+  T,
+  NativeDragEvent
+> {
   dataTransfer: DataTransfer;
 }
 
-interface PointerEvent<T extends EventTarget = HTMLElement>
-  extends MouseEvent<T, NativePointerEvent> {
+export interface PointerEvent<T extends EventTarget = HTMLElement> extends MouseEvent<
+  T,
+  NativePointerEvent
+> {
   pointerId: number;
   pressure: number;
   tangentialPressure: number;
@@ -85,7 +88,7 @@ interface PointerEvent<T extends EventTarget = HTMLElement>
   isPrimary: boolean;
 }
 
-interface FocusEvent<
+export interface FocusEvent<
   T extends EventTarget = HTMLElement,
   R extends Element = HTMLElement,
 > extends NativeEvent<T, NativeFocusEvent> {
@@ -94,10 +97,9 @@ interface FocusEvent<
 }
 
 type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-type FormEvent<T extends EventTarget = FormControl> = NativeEvent<T>;
+export type FormEvent<T extends EventTarget = FormControl> = NativeEvent<T>;
 
-interface ChangeEvent<T extends EventTarget = FormControl>
-  extends FormEvent<T> {
+export interface ChangeEvent<T extends EventTarget = FormControl> extends FormEvent<T> {
   target: EventTarget & T;
 }
 
@@ -117,8 +119,10 @@ type ModifierKey =
   | "Symbol"
   | "SymbolLock";
 
-interface KeyboardEvent<T extends EventTarget = HTMLElement>
-  extends UIEvent<T, NativeKeyboardEvent> {
+export interface KeyboardEvent<T extends EventTarget = HTMLElement> extends UIEvent<
+  T,
+  NativeKeyboardEvent
+> {
   altKey: boolean;
   /** @deprecated */
   charCode: number;
@@ -143,8 +147,10 @@ interface KeyboardEvent<T extends EventTarget = HTMLElement>
   which: number;
 }
 
-interface MouseEvent<T extends EventTarget = HTMLElement, E = NativeMouseEvent>
-  extends UIEvent<T, E> {
+export interface MouseEvent<
+  T extends EventTarget = HTMLElement,
+  E = NativeMouseEvent,
+> extends UIEvent<T, E> {
   altKey: boolean;
   button: number;
   buttons: number;
@@ -166,8 +172,10 @@ interface MouseEvent<T extends EventTarget = HTMLElement, E = NativeMouseEvent>
   shiftKey: boolean;
 }
 
-interface TouchEvent<T extends EventTarget = HTMLElement>
-  extends UIEvent<T, NativeTouchEvent> {
+export interface TouchEvent<T extends EventTarget = HTMLElement> extends UIEvent<
+  T,
+  NativeTouchEvent
+> {
   altKey: boolean;
   changedTouches: TouchList;
   ctrlKey: boolean;
@@ -181,29 +189,37 @@ interface TouchEvent<T extends EventTarget = HTMLElement>
   touches: TouchList;
 }
 
-interface UIEvent<T extends EventTarget = HTMLElement, E = NativeUIEvent>
-  extends NativeEvent<T, E> {
+export interface UIEvent<
+  T extends EventTarget = HTMLElement,
+  E = NativeUIEvent,
+> extends NativeEvent<T, E> {
   detail: number;
   view: AbstractView;
 }
 
-interface WheelEvent<T extends EventTarget = HTMLElement>
-  extends MouseEvent<T, NativeWheelEvent> {
+export interface WheelEvent<T extends EventTarget = HTMLElement> extends MouseEvent<
+  T,
+  NativeWheelEvent
+> {
   deltaMode: number;
   deltaX: number;
   deltaY: number;
   deltaZ: number;
 }
 
-interface AnimationEvent<T extends EventTarget = HTMLElement>
-  extends NativeEvent<T, NativeAnimationEvent> {
+export interface AnimationEvent<T extends EventTarget = HTMLElement> extends NativeEvent<
+  T,
+  NativeAnimationEvent
+> {
   animationName: string;
   elapsedTime: number;
   pseudoElement: string;
 }
 
-interface TransitionEvent<T extends EventTarget = HTMLElement>
-  extends NativeEvent<T, NativeTransitionEvent> {
+export interface TransitionEvent<T extends EventTarget = HTMLElement> extends NativeEvent<
+  T,
+  NativeTransitionEvent
+> {
   elapsedTime: number;
   propertyName: string;
   pseudoElement: string;
@@ -213,103 +229,46 @@ interface TransitionEvent<T extends EventTarget = HTMLElement>
 // Event Handler Types
 // ----------------------------------------------------------------------
 // (this: unknown & EventTarget, event: E): void;
-type EventHandler<
-  T extends EventTarget = HTMLElement,
-  E = Event | NativeEvent<T>,
-> = (event: E) => void;
-type NativeEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+type EventHandler<T extends EventTarget = HTMLElement, E = Event | NativeEvent<T>> = (
+  event: E,
+) => void;
+export type NativeEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   NativeEvent<T>
 >;
-type ClipboardEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type ClipboardEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   ClipboardEvent<T>
 >;
-type CompositionEventHandler<T extends EventTarget = HTMLElement> =
-  EventHandler<
-    T,
-    CompositionEvent<T>
-  >;
-type DragEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type CompositionEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
-  DragEvent<T>
+  CompositionEvent<T>
 >;
-type FocusEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  FocusEvent<T>
->;
-type FormEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  FormEvent<T>
->;
-type ChangeEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type DragEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, DragEvent<T>>;
+export type FocusEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, FocusEvent<T>>;
+export type FormEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, FormEvent<T>>;
+export type ChangeEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   ChangeEvent<T>
 >;
-type KeyboardEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type KeyboardEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   KeyboardEvent<T>
 >;
-type MouseEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  MouseEvent<T>
->;
-type TouchEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  TouchEvent<T>
->;
-type PointerEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type MouseEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, MouseEvent<T>>;
+export type TouchEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, TouchEvent<T>>;
+export type PointerEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   PointerEvent<T>
 >;
-type UIEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  UIEvent<T>
->;
-type WheelEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
-  T,
-  WheelEvent<T>
->;
-type AnimationEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type UIEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, UIEvent<T>>;
+export type WheelEventHandler<T extends EventTarget = HTMLElement> = EventHandler<T, WheelEvent<T>>;
+export type AnimationEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   AnimationEvent<T>
 >;
-type TransitionEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
+export type TransitionEventHandler<T extends EventTarget = HTMLElement> = EventHandler<
   T,
   TransitionEvent<T>
 >;
-type PossibleEventTarget = EventTarget & (Element | Document | Window);
-
-export {
-  AnimationEvent,
-  AnimationEventHandler,
-  ChangeEvent,
-  ChangeEventHandler,
-  ClipboardEvent,
-  ClipboardEventHandler,
-  CompositionEvent,
-  CompositionEventHandler,
-  DragEvent,
-  DragEventHandler,
-  FocusEvent,
-  FocusEventHandler,
-  FormEvent,
-  FormEventHandler,
-  KeyboardEvent,
-  KeyboardEventHandler,
-  MouseEvent,
-  MouseEventHandler,
-  NativeEvent,
-  NativeEventHandler,
-  PointerEvent,
-  PointerEventHandler,
-  PossibleEventTarget,
-  TouchEvent,
-  TouchEventHandler,
-  TransitionEvent,
-  TransitionEventHandler,
-  UIEvent,
-  UIEventHandler,
-  WheelEvent,
-  WheelEventHandler,
-};
+export type PossibleEventTarget = EventTarget & (Element | Document | Window);

@@ -1,6 +1,2 @@
-/** A generic function with empty body. */
-const noop = () => {
-  // this is a noop
-};
-
-export default noop;
+/** A generic function with an empty body. */
+export const noop = (): void => {};

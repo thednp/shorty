@@ -1,5 +1,4 @@
 /**
  * A global namespace for `touchend` event.
  */
-const touchendEvent = "touchend";
-export default touchendEvent;
+export const touchendEvent = "touchend";

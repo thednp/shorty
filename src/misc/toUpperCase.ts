@@ -4,6 +4,4 @@
  * @param source input string
  * @returns uppercase output string
  */
-const toUpperCase = (source: string): string => source.toUpperCase();
-
-export default toUpperCase;
+export const toUpperCase = (source: string): string => source.toUpperCase();

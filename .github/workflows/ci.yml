@@ -1,19 +1,27 @@
 name: ci
+
 on:
   push:
-    branches: [ master ]
+    branches: [master]
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - vite.config.ts
       - .github/workflows/ci.yml
   pull_request:
-    branches: [ master ]
+    branches: [master]
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - vite.config.ts
       - .github/workflows/ci.yml
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -22,34 +30,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: PNPM setup
-        uses: pnpm/action-setup@v3
-
-      - name: Deno Setup
-        uses: denoland/setup-deno@v2
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          deno-version: v2.x
+          node-version: "22"
+          cache: true
 
-      - name: Node Setup
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
+      - name: Install Playwright browsers
+        run: vp exec playwright install --with-deps chromium
 
-      - name: Install Dependencies
-        run: pnpm install --no-frozen-lockfile
-
-      - name: Install Playwright
-        run: pnpm exec playwright install
-
-      - name: Lint
-        run: pnpm lint
+      - name: Check
+        run: vp check
 
       - name: Build
-        run: pnpm build
+        run: vp pack
 
-      - name: ViTest
-        run: pnpm test
+      - name: Test
+        run: vp test
 
       - name: Upload coverage report to coveralls.io...
         uses: coverallsapp/github-action@master

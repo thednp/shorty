@@ -1,7 +1,7 @@
-import getDocumentElement from "./getDocumentElement.ts";
-import isShadowRoot from "../is/isShadowRoot.ts";
-import isElement from "../is/isElement.ts";
-import isNode from "../is/isNode.ts";
+import { getDocumentElement } from "./getDocumentElement.ts";
+import { isShadowRoot } from "../is/isShadowRoot.ts";
+import { isElement } from "../is/isElement.ts";
+import { isNode } from "../is/isNode.ts";
 
 /**
  * Returns the `parentNode` also going through `ShadowRoot`.
@@ -9,9 +9,9 @@ import isNode from "../is/isNode.ts";
  * @see https://github.com/floating-ui/floating-ui
  *
  * @param node the target node
- * @returns the apropriate parent node
+ * @returns the appropriate parent node
  */
-const getParentNode = (node: Node) => {
+export const getParentNode = (node: Node): Node => {
   if (node.nodeName === "HTML") {
     return node as HTMLElement;
   }
@@ -24,5 +24,3 @@ const getParentNode = (node: Node) => {
     getDocumentElement(node) // fallback to <HTML>
   );
 };
-
-export default getParentNode;

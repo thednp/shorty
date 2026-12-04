@@ -1,7 +1,9 @@
-/**
- * An accessor that checks for CSS3 3D transform support.
- */
-const support3DTransform = () =>
-  ["webkitPerspective", "perspective"].some((p) => p in document.head.style);
+const perspectiveProperties = ["webkitPerspective", "perspective"];
 
-export default support3DTransform;
+/**
+ * Checks if the current browser supports CSS3 3D transforms.
+ *
+ * @returns the query result
+ */
+export const support3DTransform = (): boolean =>
+  perspectiveProperties.some((p) => p in document.head.style);

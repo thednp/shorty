@@ -1,4 +1,4 @@
-import isNode from "./isNode.ts";
+import { isNode } from "./isNode.ts";
 
 /**
  * Checks if an element is an `HTMLCanvasElement` or `<canvas>`.
@@ -6,8 +6,5 @@ import isNode from "./isNode.ts";
  * @param element the target element
  * @returns the query result
  */
-
-const isCanvas = (element?: unknown): element is HTMLCanvasElement =>
-  (isNode(element) && element.nodeName === "CANVAS") || false;
-
-export default isCanvas;
+export const isCanvas = (element?: unknown): element is HTMLCanvasElement =>
+  isNode(element) && element.nodeName === "CANVAS";

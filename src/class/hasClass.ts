@@ -1,11 +1,9 @@
 /**
- * Check class in `Element.classList`.
+ * Checks if an element has a given CSS class.
  *
- * @param element target
- * @param classNAME to check
+ * @param element target element
+ * @param classNAME class name to check
+ * @returns the query result
  */
-const hasClass = (element: Element, classNAME: string): boolean => {
-  return element.classList.contains(classNAME);
-};
-
-export default hasClass;
+export const hasClass = (element: Element, classNAME: string): boolean =>
+  element.classList.contains(classNAME);

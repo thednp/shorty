@@ -1,8 +1,10 @@
+/** Mouse hover event pairs, indexed by `mouseenter` support. */
+const hoverEventPairs = [
+  ["mouseover", "mouseout"], // legacy browsers
+  ["mouseenter", "mouseleave"], // modern browsers
+];
+
 /**
  * A global namespace for mouse hover events.
  */
-// istanbul ignore next @preserve
-const mouseHoverEvents = "onmouseleave" in document
-  ? ["mouseenter", "mouseleave"]
-  : ["mouseover", "mouseout"];
-export default mouseHoverEvents;
+export const mouseHoverEvents = hoverEventPairs[Number("onmouseleave" in document)];

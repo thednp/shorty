@@ -1,4 +1,4 @@
-import { Fn } from "../interface/fn.ts";
+import type { Fn } from "../interface/fn.ts";
 
 /**
  * Checks if an object is a `Function`.
@@ -6,7 +6,4 @@ import { Fn } from "../interface/fn.ts";
  * @param fn the target object
  * @returns the query result
  */
-const isFunction = (fn?: unknown): fn is Fn =>
-  typeof fn === "function" || false;
-
-export default isFunction;
+export const isFunction = (fn?: unknown): fn is Fn => typeof fn === "function";

@@ -1,5 +1,4 @@
 /**
  * A global namespace for aria-description.
  */
-const ariaDescription = "aria-description";
-export default ariaDescription;
+export const ariaDescription = "aria-description";

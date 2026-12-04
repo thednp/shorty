@@ -1,13 +1,14 @@
-import isElement from "../is/isElement.ts";
+import { isElement } from "../is/isElement.ts";
 
+/** Internal store for component instances, grouped by component name. */
 const componentData = new Map<string, Map<Element, unknown>>();
 
 /**
- * An interface for web components background data.
+ * A store for web component instances.
  *
  * @see https://github.com/thednp/bootstrap.native/blob/master/src/components/base-component.js
  */
-const Data = {
+export const Data = {
   data: componentData,
   /**
    * Sets web components data.
@@ -19,13 +20,13 @@ const Data = {
   set: <T>(element: Element, component: string, instance: T): void => {
     if (!isElement(element)) return;
 
-    /* istanbul ignore else @preserve */
-    if (!componentData.has(component)) {
-      componentData.set(component, new Map<Element, T>());
+    let instanceMap = componentData.get(component) as Map<Element, T> | undefined;
+
+    if (!instanceMap) {
+      instanceMap = new Map<Element, T>();
+      componentData.set(component, instanceMap);
     }
 
-    const instanceMap = componentData.get(component) as Map<Element, T>;
-    // not undefined, but defined right above
     instanceMap.set(element, instance);
   },
 
@@ -70,11 +71,8 @@ const Data = {
 
     instanceMap.delete(element);
 
-    /* istanbul ignore else @preserve */
     if (instanceMap.size === 0) {
       componentData.delete(component);
     }
   },
 };
-
-export default Data;

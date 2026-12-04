@@ -1,0 +1,38 @@
+# shorty
+
+> shorty (`@thednp/shorty`) is a small TypeScript library of short, tree-shakeable helpers for common browser and DOM APIs. It is used by ColorPicker, KUTE.js, BSN, Navbar.js, and other libraries.
+
+shorty groups utilities by purpose and publishes ESM and UMD builds with TypeScript declarations. Import only what you need to keep bundles small.
+
+## Documentation
+
+- [README](https://github.com/thednp/shorty/blob/master/README.md): install instructions, full API listing, and usage examples
+- [AGENTS.md](https://github.com/thednp/shorty/blob/master/AGENTS.md): development workflow and project conventions
+- [Wiki home](https://github.com/thednp/shorty/blob/master/wiki/README.md): documentation index
+- [Install guide](https://github.com/thednp/shorty/blob/master/wiki/INSTALL.md): package managers, CDN usage, and local development
+- [API reference](https://github.com/thednp/shorty/blob/master/wiki/API.md): detailed documentation for the public utility functions
+- [Vite+ guide](https://viteplus.dev/guide/): toolchain used for formatting, linting, testing, and building
+
+## Source
+
+- [src/index.ts](https://github.com/thednp/shorty/blob/master/src/index.ts): public exports
+- [src/attr](https://github.com/thednp/shorty/tree/master/src/attr): attribute helpers
+- [src/boolean](https://github.com/thednp/shorty/tree/master/src/boolean): browser and feature detection
+- [src/class](https://github.com/thednp/shorty/tree/master/src/class): class name helpers
+- [src/event](https://github.com/thednp/shorty/tree/master/src/event): event listener helpers
+- [src/get](https://github.com/thednp/shorty/tree/master/src/get): DOM and layout getters
+- [src/is](https://github.com/thednp/shorty/tree/master/src/is): type guards and element checks
+- [src/misc](https://github.com/thednp/shorty/tree/master/src/misc): general utilities such as `Data`, `Timer`, and `normalizeOptions`
+- [src/selectors](https://github.com/thednp/shorty/tree/master/src/selectors): selector helpers
+- [src/strings](https://github.com/thednp/shorty/tree/master/src/strings): browser strings and event name constants
+
+## Project
+
+- [package.json](https://github.com/thednp/shorty/blob/master/package.json): package metadata, exports, and scripts
+- [vite.config.ts](https://github.com/thednp/shorty/blob/master/vite.config.ts): Vite+ format, lint, test, and ESM/UMD bundle configuration
+- [test](https://github.com/thednp/shorty/tree/master/test): Vitest browser tests
+
+## Optional
+
+- [Issues](https://github.com/thednp/shorty/issues): bug reports and feature requests
+- [License](https://github.com/thednp/shorty/blob/master/LICENSE): MIT

@@ -1,6 +1,5 @@
 /**
- * A global namespace for most scroll event listeners.
+ * A global namespace for most scroll event listeners,
+ * an object with `passive`: _true_ value.
  */
-const passiveHandler: Partial<AddEventListenerOptions> = { passive: true };
-
-export default passiveHandler;
+export const passiveHandler: Partial<AddEventListenerOptions> = { passive: true };

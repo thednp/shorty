@@ -1,5 +1,4 @@
 /**
  * A global namespace for `pointermove` event.
  */
-const pointermoveEvent = "pointermove";
-export default pointermoveEvent;
+export const pointermoveEvent = "pointermove";

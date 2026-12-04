@@ -5,7 +5,5 @@
  * @param att attribute name
  * @param value attribute value
  */
-const setAttribute = (element: Element, att: string, value: string) =>
+export const setAttribute = (element: Element, att: string, value: string): void =>
   element.setAttribute(att, value);
-
-export default setAttribute;

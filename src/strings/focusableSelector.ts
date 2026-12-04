@@ -1,4 +1,5 @@
-const focusableSelector =
-  'a[href], button, input, textarea, select, details, [tabindex]:not([tabindex="-1"]';
-
-export default focusableSelector;
+/**
+ * A global namespace for the focusable elements selector.
+ */
+export const focusableSelector =
+  'a[href], button, input, textarea, select, details, [tabindex]:not([tabindex="-1"])';

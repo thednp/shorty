@@ -1,5 +1,4 @@
 /**
  * A global namespace for `dragend` event.
  */
-const dragendEvent = "dragend";
-export default dragendEvent;
+export const dragendEvent = "dragend";

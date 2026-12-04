@@ -1,4 +1,4 @@
-import isObject from "./isObject.ts";
+import { isObject } from "./isObject.ts";
 
 /**
  * Checks if an object is an `HTMLCollection`.
@@ -6,7 +6,5 @@ import isObject from "./isObject.ts";
  * @param obj the target object
  * @returns the query result
  */
-const isHTMLCollection = (obj?: unknown): obj is HTMLCollection =>
-  (isObject(obj) && obj.constructor.name === "HTMLCollection") || false;
-
-export default isHTMLCollection;
+export const isHTMLCollection = (obj?: unknown): obj is HTMLCollection =>
+  isObject(obj) && obj.constructor.name === "HTMLCollection";
