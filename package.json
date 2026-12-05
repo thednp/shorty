@@ -1,6 +1,6 @@
 {
   "name": "@thednp/shorty",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "TypeScript shorties for the web",
   "keywords": [
     "javascript",
@@ -20,6 +20,7 @@
   "source": "./src/index.ts",
   "files": [
     "dist",
+    "wiki",
     "LICENSE",
     "README.md",
     "AGENTS.md",

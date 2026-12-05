@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-05
+
+### Changed
+
+- **npm package contents** - the `wiki/` documentation is now included in the published package (`files`).
+
+### Fixed
+
+- **`Timer`** - removed leftover `@legal` / `@license` test comments from `src/misc/timer.ts`. Because `@license` comments are treated as legal comments, they were preserved in both the ESM and UMD bundles (`dist/index.mjs`, `dist/index.js`) and all sourcemaps, even though `src/` was otherwise comment-free.
+- **dist** - rebuilt from the cleaned source, so the published bundles and their sourcemaps no longer contain any test or instrumentation comments.
+
 ## [2.1.0] - 2026-12-04
 
 ### Added

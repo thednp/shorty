@@ -1526,7 +1526,7 @@ Shortcut for `String.toUpperCase()`.
 The library version, taken from `package.json`.
 
 - **Kind**: string constant
-- **Value**: `"2.1.0"` at the time of writing
+- **Value**: `"2.1.1"` at the time of writing
 
 ## selectors (src/selectors)
 

@@ -23,13 +23,6 @@ export const Timer = {
   set: (element: Element, callback: TimerHandler, delay: number, key?: string): void => {
     if (!isElement(element)) return;
 
-    // @legal test  comment
-    // @license test  comment
-    /* @legal comment */
-    /* @license comment */
-    /* test @legal comment */
-    /* test @license comment */
-
     if (key && key.length) {
       if (!TimeCache.has(element)) {
         TimeCache.set(element, new Map());

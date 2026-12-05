@@ -1,5 +1,5 @@
 /*!
-* @thednp/shorty ESM v2.1.0 (https://github.com/thednp/shorty)
+* @thednp/shorty ESM v2.1.1 (https://github.com/thednp/shorty)
 * Copyright 2026 © thednp
 * Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
 */

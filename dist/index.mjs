@@ -1,11 +1,11 @@
 /*!
-* @thednp/shorty ESM v2.1.0 (https://github.com/thednp/shorty)
+* @thednp/shorty ESM v2.1.1 (https://github.com/thednp/shorty)
 * Copyright 2026 © thednp
 * Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
 */
 // src/version.ts
 /** The library version, taken from `package.json`. */
-const version = "2.1.0";
+const version = "2.1.1";
 // src/strings/DOMContentLoadedEvent.ts
 /**
 * A global namespace for `DOMContentLoaded` event.
@@ -1772,9 +1772,6 @@ const Timer = {
 	*/
 	set: (element, callback, delay, key) => {
 		if (!isElement(element)) return;
-		// @license test  comment
-		/* @license comment */
-		/* test @license comment */
 		if (key && key.length) {
 			if (!TimeCache.has(element)) TimeCache.set(element, /* @__PURE__ */ new Map());
 			TimeCache.get(element).set(key, setTimeout(callback, delay));
