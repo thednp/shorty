@@ -3,11 +3,6 @@ import { playwright } from "vite-plus/test/browser-playwright";
 
 const pkg = await import("./package.json", { with: { type: "json" } }).then((m) => m.default);
 const year = new Date().getFullYear();
-// const _banner = `/*!
-// * @thednp/shorty $package v${pkg.version} (${pkg.homepage})
-// * Copyright ${year} © ${pkg.author}
-// * Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
-// */`;
 const miniBanner = `/*! @thednp/shorty $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 const packConfig: UserConfig["pack"] = [
