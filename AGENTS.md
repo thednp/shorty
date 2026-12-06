@@ -82,6 +82,21 @@ vp test
 
 `vp check` runs formatting, linting, and type checking. `vp pack` verifies that the ESM (`dist/index.mjs` + `dist/index.d.mts`), UMD (`dist/index.js`), and sourcemap outputs build. `vp test` runs the browser test suite, which includes a smoke test against `dist/` — always build before testing.
 
+## Publish Check
+
+Run this section before any tag or release. `vp pack` must succeed before `vp test`, because the dist smoke test asserts against the built artifacts.
+
+- [ ] **No `istanbul` comments ship** — `grep -rn istanbul dist` returns nothing, and `src/` carries no `/* istanbul ignore */` coverage comments (reach branches with tests or restructure them).
+- [ ] **Docs match implementation** — `README.md`, `wiki/API.md`, `wiki/INSTALL.md`, `AGENTS.md`, and `llms.txt` describe the same exports, signatures, and dist filenames as `src/index.ts` and `dist/`; every public export is documented in `README.md` and `wiki/API.md`.
+- [ ] **Manifest is release-ready** — `package.json` has a proper semver `version` bump, `main`/`module`/`browser`/`types` point at the real ESM/UMD builds, `exports` lists the shipped files only, and dependencies are up to date (check `vp why <package>` and catalog entries).
+- [ ] **Tests pass at 100% coverage** — `vp test` passes with Statements, Branches, Functions, and Lines all at 100%; no `/* istanbul ignore */` comments remain in `src/` or `dist/`.
+- [ ] **Workflows are functional** — `.github/workflows/ci.yml` and `publish.yml` are current, and `vp exec playwright install ...` appears only where `@vitest/browser-playwright` / `playwright` is an actual package dependency.
+- [ ] **No Deno tooling** — no `deno.json`, `deno.lock`, `deno fmt`, or `deno lint` references remain anywhere in the repo.
+- [ ] **Install docs cover all package managers** — every `*.md` doc listing install instructions uses **npm, pnpm, bun, vp (vite+)**, in that exact order.
+- [ ] **Dist contains exactly the expected artifacts** — `index.mjs`, `index.js`, `index.d.mts`, and their three maps; nothing stale (e.g. old `index.umd.*`) is left behind.
+- [ ] **CHANGELOG.md updated** — a new dated `### Changed` / `### Fixed` section describes the release, and the version line matches `package.json`.
+- [ ] **Working tree clean** — all release changes are committed before tagging.
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web

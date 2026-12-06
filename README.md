@@ -35,11 +35,11 @@ pnpm install -D @thednp/shorty
 ```
 
 ```bash
-vp add -D @thednp/shorty
+bun add -D @thednp/shorty
 ```
 
 ```bash
-bun add -D @thednp/shorty
+vp add -D @thednp/shorty
 ```
 
 # TypeScript / ES6+ Base usage
