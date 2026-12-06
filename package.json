@@ -49,7 +49,7 @@
   },
   "scripts": {
     "pre-test": "vpr clean-coverage",
-    "prepublishOnly": "vp check && vp pack",
+    "prepublishOnly": "vp check --fix && vp pack",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test --watch",
     "test:ui": "vpr pre-test && vp test --browser --ui --watch",
