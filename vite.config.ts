@@ -8,8 +8,7 @@ const year = new Date().getFullYear();
 // * Copyright ${year} © ${pkg.author}
 // * Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
 // */`;
-const miniBanner = `/*! @thednp/shorty $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */
-`;
+const miniBanner = `/*! @thednp/shorty $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 const packConfig: UserConfig["pack"] = [
   {

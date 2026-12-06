@@ -1,6 +1,6 @@
 // src/version.ts
 /** The library version, taken from `package.json`. */
-const version = "2.1.1";
+const version = "2.1.2";
 // src/strings/DOMContentLoadedEvent.ts
 /**
 * A global namespace for `DOMContentLoaded` event.
