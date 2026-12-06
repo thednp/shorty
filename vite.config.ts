@@ -1,54 +1,31 @@
-import { defineConfig, type UserConfig } from "vite-plus";
+import { defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
 const pkg = await import("./package.json", { with: { type: "json" } }).then((m) => m.default);
 const year = new Date().getFullYear();
 const miniBanner = `/*! @thednp/shorty $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
-const packConfig: UserConfig["pack"] = [
-  {
-    deps: {
-      // tsdown <0.23 compatibility: resolve external dependency subpaths.
-      // Remove to preserve subpath imports as written (the new default).
-      // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-      resolveDepSubpath: true,
-    }, // ES
-    entry: {
-      index: "src/index.ts",
-    },
-    target: "esnext",
-    platform: "neutral",
-    outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
-    format: ["esm"],
-    dts: { emitJs: true, sideEffects: false, sourcemap: true },
-    clean: true,
-    sourcemap: true,
-    globalName: "SHORTY",
+/**
+ * Removes only Istanbul coverage directives from library source before bundling.
+ * This is build-time only: tests continue using the source-level directives.
+ * The filter is intentionally narrow and preserves legal, JSDoc, and annotation
+ * comments such as \`@__PURE__\`, \`@__NO_SIDE_EFFECTS__\`, and \`@vite-ignore\`.
+ */
+const stripCoverageDirectives = () => ({
+  name: "strip-coverage-directives",
+  transform(code: string, id: string) {
+    if (!id.endsWith("src/index.ts")) return null;
+
+    return {
+      code: code
+        .replace(/\/\* istanbul ignore[\s\S]*?\*\//g, "")
+        .replace(/\/\/ istanbul ignore[^\r\n]*/g, ""),
+      map: null,
+    };
   },
-  {
-    deps: {
-      // tsdown <0.23 compatibility: resolve external dependency subpaths.
-      // Remove to preserve subpath imports as written (the new default).
-      // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-      resolveDepSubpath: true,
-    }, // UMD
-    entry: {
-      index: "src/index.ts",
-    },
-    outputOptions: {
-      entryFileNames: "index.js",
-    },
-    target: "esnext",
-    platform: "browser",
-    minify: true,
-    // exports: true,
-    dts: false,
-    format: ["umd"],
-    sourcemap: true,
-    banner: miniBanner.replace("$package", "UMD"),
-    globalName: "SHORTY",
-  },
-];
+});
+
+// const packConfig: UserConfig["pack"] = ;
 
 export default defineConfig({
   staged: {
@@ -83,7 +60,6 @@ export default defineConfig({
       headless: true,
     },
   },
-  pack: packConfig,
   fmt: {
     ignorePatterns: ["dist/**", "coverage/**", "test/fixtures/style.css"],
   },
@@ -93,4 +69,51 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
+  pack: [
+    {
+      deps: {
+        // tsdown <0.23 compatibility: resolve external dependency subpaths.
+        // Remove to preserve subpath imports as written (the new default).
+        // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
+        resolveDepSubpath: true,
+      }, // ES
+      entry: {
+        index: "src/index.ts",
+      },
+      plugins: [stripCoverageDirectives()],
+      target: "esnext",
+      platform: "neutral",
+      outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
+      format: ["esm"],
+      dts: { emitJs: true, sideEffects: false, sourcemap: true },
+      clean: true,
+      sourcemap: true,
+      globalName: "SHORTY",
+    },
+    {
+      deps: {
+        // tsdown <0.23 compatibility: resolve external dependency subpaths.
+        // Remove to preserve subpath imports as written (the new default).
+        // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
+        resolveDepSubpath: true,
+      }, // UMD
+      entry: {
+        index: "src/index.ts",
+      },
+      plugins: [stripCoverageDirectives()],
+
+      outputOptions: {
+        entryFileNames: "index.js",
+      },
+      target: "esnext",
+      platform: "browser",
+      minify: true,
+      // exports: true,
+      dts: false,
+      format: ["umd"],
+      sourcemap: true,
+      banner: miniBanner.replace("$package", "UMD"),
+      globalName: "SHORTY",
+    },
+  ],
 });
