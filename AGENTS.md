@@ -87,6 +87,7 @@ vp test
 Run this section before any tag or release. `vp pack` must succeed before `vp test`, because the dist smoke test asserts against the built artifacts.
 
 - [ ] **No `istanbul` comments ship** — `grep -rn istanbul dist` returns nothing, and `src/` carries no `/* istanbul ignore */` coverage comments (reach branches with tests or restructure them).
+- [ ] **Bundle banners** — the license banner is only emitted on IIFE/UMD builds (`dist/index.js` via `miniBanner`), never on ESM (`dist/index.mjs`) or CJS. Check `vite.config.ts` pack entries: only the UMD entry should carry a `banner` option.
 - [ ] **Docs match implementation** — `README.md`, `wiki/API.md`, `wiki/INSTALL.md`, `AGENTS.md`, and `llms.txt` describe the same exports, signatures, and dist filenames as `src/index.ts` and `dist/`; every public export is documented in `README.md` and `wiki/API.md`.
 - [ ] **Manifest is release-ready** — `package.json` has a proper semver `version` bump, `main`/`module`/`browser`/`types` point at the real ESM/UMD builds, `exports` lists the shipped files only, and dependencies are up to date (check `vp why <package>` and catalog entries).
 - [ ] **Tests pass at 100% coverage** — `vp test` passes with Statements, Branches, Functions, and Lines all at 100%; no `/* istanbul ignore */` comments remain in `src/` or `dist/`.

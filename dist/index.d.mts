@@ -1,8 +1,3 @@
-/*!
-* @thednp/shorty ESM v2.1.1 (https://github.com/thednp/shorty)
-* Copyright 2026 © thednp
-* Licensed under MIT (https://github.com/thednp/shorty/blob/master/LICENSE)
-*/
 /** The library version, taken from `package.json`. */
 export declare const version: string;
 /**

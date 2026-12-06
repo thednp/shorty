@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- **Bundle banners** - the license banner is no longer emitted on ESM (`dist/index.mjs`) or CJS builds; it is only preserved on IIFE/UMD bundles (`dist/index.js`) via the `miniBanner` output option. This keeps tree-shakeable ESM output clean of header comments while retaining the copyright banner on the global-namespace UMD build.
+
 ## [2.1.1] - 2026-12-05
 
 ### Changed
