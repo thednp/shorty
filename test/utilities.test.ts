@@ -1,5 +1,5 @@
 import { expect, it, describe, vi, afterEach } from "vite-plus/test";
-import * as SHORTY from "../src/index";
+import * as SHORTY from "../src/index.ts";
 import "./fixtures/style.css";
 
 describe("Shorty Library Tests - UTILITIES", () => {

@@ -1,5 +1,5 @@
 import { expect, it, describe, vi } from "vite-plus/test";
-import * as SHORTY from "../src/index";
+import * as SHORTY from "../src/index.ts";
 
 describe("Shorty Library Tests - BOOL", () => {
   it("Test boolean folder", () => {

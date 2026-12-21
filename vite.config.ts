@@ -1,41 +1,29 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
+import pkg from "./package.json" with { type: "JSON" };
 
-const pkg = await import("./package.json", { with: { type: "json" } }).then((m) => m.default);
+const NAME = "SHORTY";
+
 const year = new Date().getFullYear();
-const miniBanner = `/*! @thednp/shorty $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
-
-/**
- * Removes only Istanbul coverage directives from library source before bundling.
- * This is build-time only: tests continue using the source-level directives.
- * The filter is intentionally narrow and preserves legal, JSDoc, and annotation
- * comments such as \`@__PURE__\`, \`@__NO_SIDE_EFFECTS__\`, and \`@vite-ignore\`.
- */
-const stripCoverageDirectives = () => ({
-  name: "strip-coverage-directives",
-  transform(code: string, id: string) {
-    if (!id.endsWith("src/index.ts")) return null;
-
-    return {
-      code: code
-        .replace(/\/\* istanbul ignore[\s\S]*?\*\//g, "")
-        .replace(/\/\/ istanbul ignore[^\r\n]*/g, ""),
-      map: null,
-    };
-  },
-});
-
-// const packConfig: UserConfig["pack"] = ;
+const miniBanner = `/*! SHORTY $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
+  fmt: {
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
+  },
+  lint: {
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**", "test/**"],
+    options: { typeAware: true, typeCheck: true },
+  },
   test: {
     // Vitest v4 compatibility: preserve mock call history.
-    // Remove after tests no longer rely on calls from setup or earlier tests.
     // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
-    // https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
     clearMocks: false,
     css: true,
     globals: true,
@@ -43,14 +31,12 @@ export default defineConfig({
       provider: "istanbul",
       reporter: ["html", "text", "lcov"],
       enabled: true,
-      include: ["src/**/*.{ts,tsx}"],
+      include: ["src/**/*"],
     },
     browser: {
       locators: {
         // Vitest v4 compatibility: keep partial, case-insensitive locator matching.
-        // Remove after updating locators for full, case-sensitive matches.
         // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
-        // https://vitest.dev/guide/migration/#locators-are-strict-by-default
         exact: false,
       },
       enabled: true,
@@ -60,60 +46,52 @@ export default defineConfig({
       headless: true,
     },
   },
-  fmt: {
-    ignorePatterns: ["dist/**", "coverage/**", "test/fixtures/style.css"],
-  },
-  lint: {
-    ignorePatterns: ["dist/**", "test/**", "coverage/**"],
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    options: { typeAware: true, typeCheck: true },
+  base: "./",
+  resolve: {
+    alias: {
+      "~": resolve(__dirname, "src"),
+    },
   },
   pack: [
     {
-      deps: {
-        // tsdown <0.23 compatibility: resolve external dependency subpaths.
-        // Remove to preserve subpath imports as written (the new default).
-        // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-        resolveDepSubpath: true,
-      }, // ES
-      entry: {
-        index: "src/index.ts",
-      },
-      plugins: [stripCoverageDirectives()],
-      target: "esnext",
-      platform: "neutral",
-      outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
-      format: ["esm"],
-      dts: { emitJs: true, sideEffects: false, sourcemap: true },
-      clean: true,
-      sourcemap: true,
-      globalName: "SHORTY",
-    },
-    {
-      deps: {
-        // tsdown <0.23 compatibility: resolve external dependency subpaths.
-        // Remove to preserve subpath imports as written (the new default).
-        // https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
-        resolveDepSubpath: true,
-      }, // UMD
-      entry: {
-        index: "src/index.ts",
-      },
-      plugins: [stripCoverageDirectives()],
-
+      // IIFE (banner only on this format)
+      format: "iife",
+      banner: miniBanner.replace("$package", "IIFE"),
+      entry: resolve(__dirname, "src/index.ts"),
       outputOptions: {
+        codeSplitting: false,
         entryFileNames: "index.js",
+        comments: false,
+        globals: {
+          [pkg.name]: NAME,
+        },
       },
-      target: "esnext",
       platform: "browser",
-      minify: true,
-      // exports: true,
-      dts: false,
-      format: ["umd"],
+      target: "esnext",
       sourcemap: true,
-      banner: miniBanner.replace("$package", "UMD"),
-      globalName: "SHORTY",
+      minify: true,
+      globalName: NAME,
     },
+    // ESM
+    {
+      format: "esm",
+      platform: "neutral",
+      entry: resolve(__dirname, "src/index.ts"),
+      target: "esnext",
+      sourcemap: true,
+      dts: {
+        sourcemap: true,
+        sideEffects: false,
+      },
+      outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
+      outputOptions: {
+        codeSplitting: false,
+        comments: { legal: true, annotation: true, jsdoc: true },
+        globals: {
+          [pkg.name]: NAME,
+        },
+      },
+    },
+    // No CJS build: packages are ESM-only (plus the IIFE browser bundle).
   ],
 });

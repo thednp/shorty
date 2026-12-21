@@ -1,5 +1,4 @@
 {
-  // https://janessagarrow.com/blog/typescript-and-esbuild/
   "compilerOptions": {
     "lib": ["DOM", "ESNext", "DOM.Iterable"],
     "module": "ESNext",
@@ -7,10 +6,11 @@
     "moduleResolution": "Bundler",
     "allowJs": true,
     "forceConsistentCasingInFileNames": true,
-    "resolvePackageJsonImports": true,
     "useDefineForClassFields": true,
     "strict": true,
     "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "isolatedModules": true,
@@ -18,11 +18,11 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
     "removeComments": false,
-    "allowSyntheticDefaultImports": true,
     "allowImportingTsExtensions": true,
+    "allowSyntheticDefaultImports": true,
     "noEmit": true,
     "checkJs": true,
-    "skipLibCheck": true, // allows dts-bundle-generator to import from package.json
+    "skipLibCheck": true,
     "paths": {
       "~/*": ["./src/*"]
     }

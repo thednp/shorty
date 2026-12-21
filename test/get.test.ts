@@ -1,6 +1,6 @@
 import { expect, it, describe, afterEach, vi } from "vite-plus/test";
-import { getExampleDOM } from "./fixtures/getExampleDom";
-import * as SHORTY from "../src/index";
+import { getExampleDOM } from "./fixtures/getExampleDom.ts";
+import * as SHORTY from "../src/index.ts";
 import CustomElem from "./fixtures/custom-elem";
 import "./fixtures/style.css";
 

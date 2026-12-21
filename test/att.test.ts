@@ -1,6 +1,6 @@
 import { expect, it, describe, afterEach } from "vite-plus/test";
-import { getExampleDOM } from "./fixtures/getExampleDom";
-import * as SHORTY from "../src/index";
+import { getExampleDOM } from "./fixtures/getExampleDom.ts";
+import * as SHORTY from "../src/index.ts";
 import "./fixtures/style.css";
 
 describe("Shorty Library Tests - ATT", () => {
